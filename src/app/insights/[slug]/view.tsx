@@ -7,7 +7,6 @@ import type { Article, Block } from "@/lib/content/insights";
 import { ARTICLES, tocOf } from "@/lib/content/insights";
 import { SOLUTIONS } from "@/lib/content/solutions";
 import { INDUSTRIES } from "@/lib/content/industries";
-import { CASE_STUDIES } from "@/lib/content/case-studies";
 import { FOUNDER } from "@/lib/site";
 import { EVENTS, track } from "@/lib/analytics";
 import { Arrow, Button, buttonClass, Container, Eyebrow } from "@/components/ui";
@@ -151,21 +150,11 @@ export default function ArticleView({ article: a }: { article: Article }) {
     },
     {
       title: "More reading",
-      links: [
-        ...a.relatedCaseStudies
-          .map((s) => CASE_STUDIES.find((x) => x.slug === s))
-          .filter((x) => Boolean(x))
-          .map((x) => ({
-            label: x!.name,
-            href: `/case-studies/${x!.slug}`,
-            note: x!.category,
-          })),
-        ...ARTICLES.filter((x) => x.slug !== a.slug).map((x) => ({
-          label: x.title,
-          href: `/insights/${x.slug}`,
-          note: x.category,
-        })),
-      ],
+      links: ARTICLES.filter((x) => x.slug !== a.slug).map((x) => ({
+        label: x.title,
+        href: `/insights/${x.slug}`,
+        note: x.category,
+      })),
     },
   ];
 

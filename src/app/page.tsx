@@ -1,6 +1,6 @@
 import JsonLd from "@/components/JsonLd";
 import { pageMeta } from "@/lib/seo";
-import { graph, webPageSchema } from "@/lib/schema";
+import { graph, productListSchema, webPageSchema } from "@/lib/schema";
 import View from "./view";
 
 const PATH = "/";
@@ -10,7 +10,7 @@ export const metadata = pageMeta({
   title: "FlowFoundry | AI, Websites & Custom Software",
   absoluteTitle: true,
   description:
-    "FlowFoundry builds AI agents, automation, custom software and responsive business websites. Explore website design concept demos and book a consultation.",
+    "FlowFoundry builds AI agents, automation, business websites and custom software. Explore Ventrivon, Orivyntra and our website design demos, or book a consultation.",
   path: PATH,
 });
 
@@ -23,7 +23,8 @@ export default function Page() {
             path: PATH,
             name: "FlowFoundry AI Solutions",
             description: "AI agents, automation, custom software and responsive business websites built around your goals.",
-          })
+          }),
+          productListSchema(PATH)
         )}
       />
       <View />

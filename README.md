@@ -2,7 +2,7 @@
 
 > Production-ready corporate website for FlowFoundry AI Solutions — showcasing AI agents, voice automation, workflow automation, custom software, integrations, and connected business systems.
 
-FlowFoundry AI Solutions is a modern business technology website built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**. It presents FlowFoundry's engineering capabilities, business solutions, team, flagship **LeadPulz AI** product, legal pages, and client inquiry experience in a responsive B2B SaaS-style interface.
+FlowFoundry AI Solutions is a modern business technology website built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**. It presents FlowFoundry's engineering capabilities, business solutions, team, website design portfolio, legal pages, and client inquiry experience in a responsive B2B SaaS-style interface.
 
 ---
 
@@ -12,7 +12,6 @@ FlowFoundry AI Solutions is a modern business technology website built with **Ne
 - [Key Features](#-key-features)
 - [Core Services](#-core-services)
 - [Business Solutions](#-business-solutions)
-- [LeadPulz AI](#-leadpulz-ai)
 - [Tech Stack](#-tech-stack)
 - [Project Structure](#-project-structure)
 - [Getting Started](#-getting-started)
@@ -76,7 +75,7 @@ A complete multi-page business website using the Next.js App Router with dedicat
 - About Us
 - Services
 - Solutions
-- LeadPulz AI
+- Portfolio
 - Contact
 - Privacy Policy
 - Terms
@@ -109,20 +108,14 @@ The Solutions experience focuses on business problems and operational outcomes, 
 
 Each solution is positioned around the relationship between process, logic, data, integrations, and actions.
 
-### 4. LeadPulz AI Product Experience
+### 4. Product and Website Design Portfolio
 
-A dedicated `/leadpulz` product page introduces **LeadPulz AI**, FlowFoundry's AI-driven voice and revenue automation offering.
+The homepage and `/portfolio` feature two proprietary products built by FlowFoundry AI Solutions.
 
-The product experience is designed around:
+- **Ventrivon (MVP)** connects founders, mentors and independent professionals through member discovery, messaging and mentor-led learning. [Explore Ventrivon](https://ventrivon.flowfoundryai.in/)
+- **Orivyntra (In Development)** is a modular hospital management platform in early development. Hospital teams can register for early access and give feedback on proposed workflows. [Explore Orivyntra](https://orivyntra.flowfoundryai.in/)
 
-- AI voice conversations
-- Lead engagement
-- Qualification workflows
-- Appointment booking
-- Follow-up automation
-- CRM connectivity
-- Conversation insights
-- Business workflow integration
+The website design showcase at `/portfolio#website-demos` contains five working concepts for dental, beauty, restaurant, real estate and education businesses.
 
 ### 5. Responsive Contact Experience
 
@@ -287,32 +280,6 @@ Keep customer records aligned with real business activity by connecting conversa
 
 ---
 
-## ⚡ LeadPulz AI
-
-**LeadPulz AI** is FlowFoundry's dedicated AI voice and revenue automation product experience.
-
-```text
-Conversation
-     ↓
-Qualification
-     ↓
-Business Logic
-     ↓
-CRM / Calendar / Data
-     ↓
-Next Action
-```
-
-LeadPulz is positioned separately from the broader FlowFoundry services brand while sharing the same design language and system-thinking philosophy.
-
-Route:
-
-```text
-/leadpulz
-```
-
----
-
 ## 🛠️ Tech Stack
 
 | Category | Technology | Version | Purpose |
@@ -340,7 +307,6 @@ flowfoundry/
 │       ├── about-bg.png
 │       ├── contact.png
 │       ├── cta-bg.png
-│       ├── dashboard.jpeg
 │       ├── flowfoundry-system.png
 │       ├── hero-bg.png
 │       ├── mission.png
@@ -359,7 +325,7 @@ flowfoundry/
 │   │   │   └── page.tsx
 │   │   ├── contact/
 │   │   │   └── page.tsx
-│   │   ├── leadpulz/
+│   │   ├── portfolio/
 │   │   │   └── page.tsx
 │   │   ├── privacy/
 │   │   │   └── page.tsx
@@ -885,7 +851,6 @@ git push origin feature/contact-redesign
 
 ```text
 feature/new-section
-feature/leadpulz-update
 fix/mobile-header
 fix/contact-layout
 refactor/shared-ui

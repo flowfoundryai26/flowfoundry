@@ -276,7 +276,7 @@ export default function HowWeWorkView() {
                 links: [
                   { label: "About FlowFoundry", href: "/about", note: "Who we are and why" },
                   { label: "Responsible automation", href: "/responsible-automation", note: "Access, permissions, limits" },
-                  { label: "Case studies", href: "/case-studies", note: "Architecture write-ups" },
+                  { label: "Portfolio", href: "/portfolio", note: "Website design demos" },
                 ],
               },
             ]}
@@ -289,7 +289,7 @@ export default function HowWeWorkView() {
         title="Start with discovery. It costs you a conversation"
         lede="Describe the process that is slowing you down. You will get a clear view of what is worth automating, and an honest answer if the answer is nothing."
         primary={{ label: "Book consultation", href: "/contact" }}
-        secondary={{ label: "View case studies", href: "/case-studies" }}
+        secondary={{ label: "View portfolio", href: "/portfolio" }}
       />
     </div>
   );

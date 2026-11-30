@@ -30,9 +30,9 @@ const ROUTES = [
   },
   {
     index: "03",
-    label: "Case studies",
-    href: "/case-studies",
-    body: "The platforms we are building and the architecture behind them.",
+    label: "Portfolio",
+    href: "/portfolio",
+    body: "Explore our software products and working website concepts for five industries.",
   },
   {
     index: "04",

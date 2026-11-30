@@ -43,7 +43,6 @@ export type Article = {
   faqs: Faq[];
   relatedSolutions: string[];
   relatedIndustries: string[];
-  relatedCaseStudies: string[];
 };
 
 export const ARTICLES: Article[] = [
@@ -161,7 +160,6 @@ export const ARTICLES: Article[] = [
     ],
     relatedSolutions: ["ai-voice-agents", "whatsapp-automation", "crm-automation"],
     relatedIndustries: ["dental-clinics", "healthcare-clinics"],
-    relatedCaseStudies: ["leadpulz"],
   },
 
   /* ================================================================== */
@@ -270,7 +268,6 @@ export const ARTICLES: Article[] = [
     ],
     relatedSolutions: ["whatsapp-automation", "crm-automation", "ai-voice-agents"],
     relatedIndustries: ["ecommerce", "real-estate", "local-service-businesses", "dental-clinics"],
-    relatedCaseStudies: ["leadpulz", "ilovesurprises"],
   },
 
   /* ================================================================== */
@@ -382,7 +379,6 @@ export const ARTICLES: Article[] = [
     ],
     relatedSolutions: ["crm-automation", "workflow-automation", "whatsapp-automation"],
     relatedIndustries: ["real-estate", "local-service-businesses", "healthcare-clinics"],
-    relatedCaseStudies: ["foundrypulse", "leadpulz"],
   },
 ];
 

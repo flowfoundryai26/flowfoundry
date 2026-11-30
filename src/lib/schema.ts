@@ -1,5 +1,6 @@
 import { FOUNDER, PROFILES, SITE, SOCIALS } from "./site";
 import { abs } from "./seo";
+import { PRODUCTS } from "./content/products";
 
 /**
  * JSON-LD builders.
@@ -212,27 +213,26 @@ export const articleSchema = ({
     wordCount,
   });
 
-export const caseStudySchema = ({
-  path,
-  name,
-  description,
-  status,
-}: {
-  path: string;
-  name: string;
-  description: string;
-  status: string;
-}) =>
-  clean({
-    "@type": "CreativeWork",
-    "@id": `${abs(path)}#project`,
-    name,
-    description,
-    url: abs(path),
-    creator: { "@id": ORG_ID },
-    creativeWorkStatus: status,
-    inLanguage: "en-IN",
-  });
+export const productListSchema = (path: string) => ({
+  "@type": "ItemList",
+  "@id": `${abs(path)}#projects`,
+  name: "Products We're Building",
+  itemListElement: PRODUCTS.map((product, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "SoftwareApplication",
+      "@id": product.url,
+      url: product.url,
+      name: product.name,
+      description: product.description,
+      applicationCategory: product.category,
+      creativeWorkStatus: product.status,
+      image: abs(product.logo),
+      creator: { "@id": ORG_ID },
+    },
+  })),
+});
 
 export const itemListSchema = (
   path: string,

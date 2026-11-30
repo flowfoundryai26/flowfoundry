@@ -14,10 +14,9 @@ export default function Loading() {
       <section className="w-full bg-surface py-20 lg:py-24" aria-hidden="true">
         <Container>
           <HeadingSkeleton />
-          {/* text tiles — these grids carry no imagery */}
           <CardGridSkeleton
-            count={6}
-            columns={3}
+            count={2}
+            columns={2}
             media={false}
             className="mt-14 lg:mt-18"
           />

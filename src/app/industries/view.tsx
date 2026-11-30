@@ -171,7 +171,7 @@ export default function IndustriesView() {
                 title: "Company",
                 links: [
                   { label: "How we work", href: "/how-we-work", note: "Our eight-step process" },
-                  { label: "Case studies", href: "/case-studies", note: "What we are building" },
+                  { label: "Portfolio", href: "/portfolio", note: "Website design demos" },
                   { label: "Responsible automation", href: "/responsible-automation", note: "Access, permissions, oversight" },
                 ],
               },

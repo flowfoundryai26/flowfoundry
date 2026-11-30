@@ -32,7 +32,6 @@ export type Industry = {
   considerations: string[];
   faqs: Faq[];
   relatedSolutions: string[];
-  relatedCaseStudies: string[];
 };
 
 export const INDUSTRIES: Industry[] = [
@@ -136,7 +135,6 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     relatedSolutions: ["ai-voice-agents", "whatsapp-automation", "crm-automation"],
-    relatedCaseStudies: ["leadpulz"],
   },
 
   /* ------------------------------------------------------------------ */
@@ -237,7 +235,6 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     relatedSolutions: ["ai-voice-agents", "whatsapp-automation", "workflow-automation"],
-    relatedCaseStudies: ["leadpulz"],
   },
 
   /* ------------------------------------------------------------------ */
@@ -343,7 +340,6 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     relatedSolutions: ["crm-automation", "whatsapp-automation", "ai-voice-agents"],
-    relatedCaseStudies: ["leadpulz", "foundrypulse"],
   },
 
   /* ------------------------------------------------------------------ */
@@ -438,7 +434,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         q: "Can you build a multi-level affiliate programme?",
-        a: "Yes - it is one of the things we are building on iLoveSurprises. The difficult part is not commission percentages; it is attribution rules, self-referral prevention, clawbacks on returns, and a ledger that reconciles cleanly. That is where the design effort goes.",
+        a: "Yes. We can define how referrals are attributed, prevent self-referrals and track commissions in a ledger that accounts for returns.",
       },
       {
         q: "We already pay for several Shopify apps. Is this redundant?",
@@ -446,7 +442,6 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     relatedSolutions: ["shopify-automation", "whatsapp-automation", "custom-business-portals"],
-    relatedCaseStudies: ["ilovesurprises"],
   },
 
   /* ------------------------------------------------------------------ */
@@ -549,7 +544,6 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     relatedSolutions: ["ai-voice-agents", "whatsapp-automation", "workflow-automation"],
-    relatedCaseStudies: ["leadpulz", "foundrypulse"],
   },
 ];
 

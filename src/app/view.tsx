@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, CaretRight } from "@phosphor-icons/react";
-import { EXISTING_STACK, INTEGRATION_LOGOS, PROJECTS, WEBSITE_DEMOS } from "@/lib/site";
+import { EXISTING_STACK, INTEGRATION_LOGOS, WEBSITE_DEMOS } from "@/lib/site";
 import WebsiteDemoCard from "@/components/WebsiteDemoCard";
+import ProductSection from "@/components/ProductSection";
 import {
   Arrow,
   Button,
@@ -12,10 +13,9 @@ import {
   Eyebrow,
   Index,
   SectionHeading,
-  Status,
 } from "@/components/ui";
 import { Marquee, Reveal, Words, fadeUp, scaleIn, stagger } from "@/components/motion";
-import { AgentConsole, Device, SystemFlow } from "@/components/visuals";
+import { AgentConsole, SystemFlow } from "@/components/visuals";
 import {
   CTA,
   Checks,
@@ -170,15 +170,6 @@ const PROCESS = [
   { number: "04", title: "Launch & improve", body: "Deploy, monitor, measure, and refine the system as your business evolves." },
 ];
 
-const LEADPULZ_POINTS = [
-  "Answer inbound calls intelligently",
-  "Call and qualify new leads",
-  "Automate appointment booking",
-  "Follow up with prospects",
-  "CRM and calendar integrations",
-  "Conversation insights and analytics",
-] as const;
-
 /* =========================================================
    PAGE
 ========================================================= */
@@ -193,10 +184,9 @@ export default function HomePage() {
       <Positioning />
       <Capabilities />
       <System />
-      <LeadPulz />
       <UseCases />
       <WebsiteShowcase />
-      <Projects />
+      <ProductSection />
       <Why />
       <ProcessSection />
       <CTA
@@ -355,7 +345,7 @@ function SignalBand() {
           <motion.div variants={fadeUp}>
             <StatStrip
               items={[
-                { value: "4", label: "Platforms in build" },
+                { value: WEBSITE_DEMOS.length, label: "Website demos" },
                 { value: "16+", label: "Integrations" },
                 { value: "<24h", label: "Response time" },
               ]}
@@ -623,54 +613,6 @@ function System() {
   );
 }
 
-/* ---------------- LEADPULZ ---------------- */
-
-function LeadPulz() {
-  return (
-    <section id="leadpulz" className="w-full overflow-hidden bg-surface py-20 lg:py-24">
-      <Container>
-        <div className="grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-          <Reveal amount={0.3} className="min-w-0">
-            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-4">
-              <Eyebrow>LeadPulz</Eyebrow>
-              <Status>In build</Status>
-            </motion.div>
-            <motion.h2
-              variants={fadeUp}
-              className="mt-6 max-w-[16ch] text-[clamp(2rem,3.8vw,3rem)] font-medium leading-[1.06] tracking-[-0.03em] text-fg text-balance"
-            >
-              Turn every phone call into a next step
-            </motion.h2>
-            <motion.p variants={fadeUp} className="mt-5 max-w-[48ch] text-[17px] leading-relaxed text-body">
-              LeadPulz is our AI voice platform for handling calls, qualifying
-              leads, booking appointments, following up, and connecting every
-              conversation to your CRM.
-            </motion.p>
-            <motion.div variants={fadeUp} className="mt-8">
-              <Checks items={LEADPULZ_POINTS} />
-            </motion.div>
-            <motion.div variants={fadeUp} className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button href="/leadpulz" variant="primary">
-                Explore LeadPulz
-                <Arrow />
-              </Button>
-              <Button href="/contact?interest=leadpulz" variant="secondary">
-                Book consultation
-              </Button>
-            </motion.div>
-          </Reveal>
-
-          <Reveal amount={0.2} className="relative min-w-0">
-            <motion.div variants={scaleIn} className="relative">
-              <Device src="/images/dashboard.jpeg" alt="LeadPulz dashboard showing calls, qualification and bookings" />
-            </motion.div>
-          </Reveal>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
 /* ---------------- USE CASES - asymmetric bento ----------------
    Copy leads. The grid gets its rhythm from cell size, which is what
    the bento was for in the first place - the photographs were doing
@@ -769,93 +711,6 @@ function WebsiteShowcase() {
           Explore Website Design &amp; Development
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </Link>
-      </Container>
-    </section>
-  );
-}
-
-/* ---------------- PROJECTS - editorial index ----------------
-   Rows size to their content and the whole row is the target. There
-   are no product screenshots for these platforms, and stock imagery
-   would imply shipped UI that does not exist.
-------------------------------------------------------------- */
-
-function Projects() {
-  return (
-    <section id="projects" className="w-full bg-surface py-20 lg:py-24">
-      <Container>
-        <Reveal
-          amount={0.3}
-          className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
-        >
-          <motion.div variants={fadeUp}>
-            <SectionHeading
-              eyebrow="Work in progress"
-              title="What we're building right now"
-              lede="Client platforms alongside the systems we run FlowFoundry on."
-            />
-          </motion.div>
-          <motion.div variants={fadeUp}>
-            <Button href="/portfolio" variant="secondary">
-              All projects
-              <Arrow />
-            </Button>
-          </motion.div>
-        </Reveal>
-
-        <Reveal
-          step={0.05}
-          amount={0.15}
-          className="mt-14 border-t border-line lg:mt-20"
-        >
-          {PROJECTS.map((p) => (
-            <motion.article
-              key={p.slug}
-              variants={fadeUp}
-              className="border-b border-line"
-            >
-              <Link
-                href={p.href ?? "/portfolio"}
-                className="group grid gap-6 py-9 transition-colors duration-200 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,1fr)_auto] lg:gap-12 lg:py-11"
-              >
-                <div className="min-w-0">
-                  <p className="text-[13px] text-muted">{p.category}</p>
-                  <h3 className="mt-3 text-2xl font-medium tracking-[-0.025em] text-fg lg:text-[2rem] lg:leading-[1.1]">
-                    {p.name}
-                  </h3>
-                </div>
-
-                <div className="min-w-0">
-                  <p className="max-w-[58ch] text-[15px] leading-relaxed text-body">
-                    {p.summary}
-                  </p>
-                  {/*
-                    Chips rather than a dotted bullet list: four capabilities
-                    scan faster side by side, and it drops a decorative dot
-                    from every line.
-                  */}
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {p.highlights.slice(0, 4).map((h) => (
-                      <li
-                        key={h}
-                        className="rounded-md border border-line bg-surface-2 px-3 py-1.5 text-[13px] text-muted"
-                      >
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex items-center justify-between gap-5 lg:flex-col lg:items-end lg:justify-start lg:gap-6">
-                  <Status>{p.status}</Status>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-muted transition-colors duration-200 group-hover:border-line-strong group-hover:bg-ink-2 group-hover:text-fg">
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
-            </motion.article>
-          ))}
-        </Reveal>
       </Container>
     </section>
   );

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { memo, useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
@@ -392,92 +391,6 @@ export function SystemFlow() {
           );
         })}
       </div>
-    </div>
-  );
-}
-
-/* =========================================================
-   VOICE WAVE - the call demo on /leadpulz.
-
-   Kept moving because it depicts a live call, which is the thing
-   the page is about. Calmed: fewer bars, one neutral colour, a
-   slower cycle, and it holds still for reduced motion.
-========================================================= */
-
-export const VoiceWave = memo(function VoiceWave({
-  bars = 24,
-  className = "",
-}: {
-  bars?: number;
-  className?: string;
-}) {
-  const reduce = useReducedMotion();
-
-  return (
-    <div className={`flex h-10 items-center gap-1 ${className}`} aria-hidden="true">
-      {Array.from({ length: bars }).map((_, i) => {
-        const base = 0.3 + Math.abs(Math.sin(i * 0.9)) * 0.7;
-        return (
-          <motion.span
-            key={i}
-            className="w-[3px] rounded-full bg-muted"
-            style={{ height: "100%", transformOrigin: "center" }}
-            animate={
-              reduce
-                ? { scaleY: base * 0.6 }
-                : { scaleY: [base * 0.35, base, base * 0.5, base * 0.35] }
-            }
-            transition={
-              reduce
-                ? { duration: 0 }
-                : {
-                    duration: 2 + (i % 5) * 0.2,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: (i % 7) * 0.08,
-                  }
-            }
-          />
-        );
-      })}
-    </div>
-  );
-});
-
-/* =========================================================
-   DEVICE - a screenshot in a browser frame
-========================================================= */
-
-export function Device({
-  src,
-  alt,
-  className = "",
-  priority = false,
-}: {
-  src: string;
-  alt: string;
-  className?: string;
-  priority?: boolean;
-}) {
-  return (
-    <div
-      className={`overflow-hidden rounded-2xl border border-line-strong bg-ink-2 shadow-dark ${className}`}
-    >
-      <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-        <span className="h-2 w-2 rounded-full bg-line-strong" />
-        <span className="h-2 w-2 rounded-full bg-line-strong" />
-        <span className="h-2 w-2 rounded-full bg-line-strong" />
-        <span className="ml-3 h-5 flex-1 rounded-md bg-ink" />
-      </div>
-      <Image
-        src={src}
-        alt={alt}
-        width={1400}
-        height={900}
-        priority={priority}
-        sizes="(max-width: 1023px) 100vw, 55vw"
-        className="h-auto w-full"
-      />
     </div>
   );
 }

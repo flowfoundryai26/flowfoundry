@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { MapPin } from "@phosphor-icons/react";
-import Link from "next/link";
 import { FOUNDER, INTEGRATIONS, PROFILES, TEAM } from "@/lib/site";
 import { Arrow, Button, Chip, Container, Eyebrow, Index, SectionHeading } from "@/components/ui";
 import { Reveal, Spotlight, fadeUp, scaleIn } from "@/components/motion";
@@ -347,24 +346,6 @@ export default function AboutPage() {
                 </ul>
               </motion.div>
 
-              <motion.div variants={fadeUp} className="mt-10">
-                <p className="font-mono text-2xs text-muted">
-                  Platforms worked on
-                </p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {FOUNDER.work.map((w) => (
-                    <li key={w.href}>
-                      <Link
-                        href={w.href}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-2 text-xs font-medium text-body transition-colors hover:border-accent/40 hover:text-accent-strong"
-                      >
-                        {w.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-
               <motion.div variants={fadeUp} className="mt-10 flex flex-col gap-3 sm:flex-row">
                 <Button href={`/authors/${FOUNDER.slug}`} variant="secondary">
                   Read articles by Sri Harsha
@@ -425,35 +406,6 @@ export default function AboutPage() {
                 </Spotlight>
               </motion.article>
             ))}
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* LEADPULZ CALLOUT */}
-      <section className="w-full bg-surface pb-8">
-        <Container>
-          <Reveal amount={0.3}>
-            <motion.div
-              variants={fadeUp}
-              className="grid items-center gap-8 rounded-2xl border border-line bg-surface-2 p-8 sm:p-10 lg:grid-cols-[1fr_auto] lg:p-12"
-            >
-              <div>
-                <Eyebrow>What we&apos;re building</Eyebrow>
-                <h2 className="mt-4 text-[clamp(1.5rem,2.8vw,2.2rem)] font-medium leading-[1.08] tracking-[-0.025em] text-fg">
-                  LeadPulz - our AI revenue agent platform
-                </h2>
-                <p className="mt-4 max-w-[64ch] text-[15px] leading-relaxed text-body">
-                  Alongside client work, we are building LeadPulz: an AI voice
-                  automation platform for lead qualification, conversations,
-                  appointment booking, follow-ups, CRM integrations, and call
-                  intelligence.
-                </p>
-              </div>
-              <Button href="/leadpulz" variant="primary">
-                Explore LeadPulz
-                <Arrow />
-              </Button>
-            </motion.div>
           </Reveal>
         </Container>
       </section>

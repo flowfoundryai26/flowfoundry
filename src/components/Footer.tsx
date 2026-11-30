@@ -45,10 +45,8 @@ const COLUMNS = [
       { label: "About", href: "/about" },
       { label: "How We Work", href: "/how-we-work" },
       { label: "Careers", href: "/careers" },
-      { label: "Case Studies", href: "/case-studies" },
       { label: "Insights", href: "/insights" },
       { label: "Responsible Automation", href: "/responsible-automation" },
-      { label: "LeadPulz AI", href: "/leadpulz" },
     ],
   },
 ];

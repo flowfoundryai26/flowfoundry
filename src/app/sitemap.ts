@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { SOLUTIONS } from "@/lib/content/solutions";
 import { INDUSTRIES } from "@/lib/content/industries";
-import { CASE_STUDIES } from "@/lib/content/case-studies";
 import { ARTICLES } from "@/lib/content/insights";
 import { FOUNDER } from "@/lib/site";
 
@@ -16,6 +15,7 @@ import { FOUNDER } from "@/lib/site";
  *    own date, and static pages use a single release date bumped on deploy.
  */
 const RELEASE_DATE = "2026-09-25";
+const PORTFOLIO_UPDATED = "2026-11-30";
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -34,18 +34,16 @@ const entry = (
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     // Core
-    entry("/", 1.0, "weekly"),
+    entry("/", 1.0, "weekly", PORTFOLIO_UPDATED),
     entry("/contact", 0.9, "monthly"),
     entry("/solutions", 0.9, "monthly"),
-    entry("/case-studies", 0.8, "monthly"),
     entry("/industries", 0.8, "monthly"),
     entry("/about", 0.8, "monthly"),
     entry("/careers", 0.8, "monthly"),
     entry("/services", 0.7, "monthly"),
     entry("/services/web-design", 0.8, "monthly"),
     entry("/how-we-work", 0.7, "yearly"),
-    entry("/leadpulz", 0.7, "monthly"),
-    entry("/portfolio", 0.6, "monthly"),
+    entry("/portfolio", 0.6, "monthly", PORTFOLIO_UPDATED),
     entry("/insights", 0.7, "weekly"),
     entry("/responsible-automation", 0.6, "yearly"),
 
@@ -54,9 +52,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Industry pages
     ...INDUSTRIES.map((i) => entry(`/industries/${i.slug}`, 0.8, "monthly")),
-
-    // Case studies
-    ...CASE_STUDIES.map((c) => entry(`/case-studies/${c.slug}`, 0.7, "monthly")),
 
     // Articles — real per-article dates
     ...ARTICLES.map((a) =>

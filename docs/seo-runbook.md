@@ -105,7 +105,7 @@ Day 3:
 - `/industries` and all five `/industries/*` pages
 
 Day 4:
-- `/case-studies` + the four case studies
+- `/portfolio`
 - `/insights` + the three articles
 - `/about`, `/how-we-work`, `/authors/sri-harsha`
 
@@ -228,21 +228,13 @@ idempotency wrapper. A GitHub profile with real repos is a credible signal for a
 technical company and a natural link source.
 
 **4. Startup and technology directories**
-Only ones with real editorial standards and real traffic. Worth it: Product
-Hunt (when LeadPulz launches), relevant Indian startup directories, AI tool
-directories that actually review submissions. Not worth it: anything that
+Only ones with real editorial standards and real traffic. Consider Indian startup directories and AI tool directories that review submissions. Not worth it: anything that
 accepts every submission automatically.
 
 **5. Guest technical articles**
-Pitch the *specific* engineering content — the commission ledger design, the
-voice latency work, timezone-safe scheduling. Publications want specificity, and
-you have genuinely unusual material in the case studies.
+Pitch a specific engineering topic covered in Insights, such as timezone-safe scheduling.
 
-**6. Product launch**
-When LeadPulz is ready, a proper launch is one of the few events that generates
-a burst of natural links. Prepare for it rather than doing it casually.
-
-**7. Case-study collaborations**
+**6. Case-study collaborations**
 Co-publish a write-up with a client. They get content, you get a link and a
 third-party validation you cannot self-declare.
 
@@ -268,7 +260,6 @@ Event names are defined in `src/lib/analytics.ts` and pushed to
 | `whatsapp_click` | Any WhatsApp link |
 | `phone_click` | Any `tel:` link |
 | `email_click` | Any `mailto:` link |
-| `case_study_view` | A case study page is viewed |
 | `service_page_view` | A solution page is viewed |
 | `article_cta_click` | The in-article CTA is clicked |
 
@@ -294,11 +285,11 @@ genuinely good article a fortnight beats four shallow ones a week.
 
 Each article should follow the pattern already established: a real workflow, a
 concrete example, an explicit statement of what *not* to automate, an FAQ, and
-internal links to the relevant solution, industry and case-study pages.
+internal links to the relevant solution and industry pages.
 
 ### Days 1–30 — indexation and foundations
 
-Content is secondary this month. Priority is getting the existing 33 pages
+Content is secondary this month. Priority is getting the existing pages
 indexed.
 
 | Week | Action |
@@ -306,7 +297,7 @@ indexed.
 | 1 | Deploy. Verify GSC domain property. Submit sitemap. Request indexing on the homepage, `/solutions`, `/contact`. |
 | 1 | Fill in `PROFILES` in `src/lib/site.ts` with real LinkedIn and GitHub URLs. Redeploy. |
 | 2 | Request indexing on all six solution pages. Publish **"What happens during an automation consultation"** — short, high commercial intent, directly supports the primary conversion. |
-| 3 | Request indexing on industry and case-study pages. Begin founder LinkedIn posting, reusing article material. |
+| 3 | Request indexing on industry pages. Begin founder LinkedIn posting, reusing article material. |
 | 4 | Publish **"How AI lead qualification actually works"**. Links to `/solutions/crm-automation` and `/solutions/ai-voice-agents`. Review first GSC coverage data. |
 
 ### Days 31–60 — depth on what shows traction
@@ -317,7 +308,7 @@ impressions first, write toward it.
 | Week | Action |
 |---|---|
 | 5 | Publish **"How to connect AI voice agents with your CRM"**. The most technically specific piece; strongest candidate for genuine links. |
-| 6 | Add a fourth case study, or add verified metrics to an existing one. Any real measured number materially strengthens the whole section. |
+| 6 | Add a verified workflow measurement to a relevant article. |
 | 7 | Publish **"Shopify automation: the workflows worth automating first"**. Supports `/solutions/shopify-automation` and `/industries/ecommerce`, both currently thin on inbound links. |
 | 8 | First backlink push: client credit links, one directory submission, one guest pitch. Review GSC: which queries appear? |
 
@@ -363,28 +354,11 @@ sitemap entry, the schema and the internal links automatically.
 |---|---|---|
 | A solution | `content/solutions.ts` | `/solutions/<slug>` |
 | An industry | `content/industries.ts` | `/industries/<slug>` |
-| A case study | `content/case-studies.ts` | `/case-studies/<slug>` |
 | An article | `content/insights.ts` | `/insights/<slug>` |
 
-Cross-references (`relatedSolutions`, `relatedIndustries`, `relatedCaseStudies`)
+Cross-references (`relatedSolutions`, `relatedIndustries`)
 are slug arrays. Get one wrong and the link silently disappears rather than
 404ing — so check the page after adding.
-
-### Publishing a verified metric
-
-In `content/case-studies.ts`, a `results` entry renders as "Pending measurement"
-until it has **both** `value` and `verifiedOn`:
-
-```ts
-{
-  label: "Time to first response",
-  value: "4 minutes",        // only when actually measured
-  verifiedOn: "2026-11-14",  // required alongside value
-  method: "Median across 90 days of CRM timestamps",
-}
-```
-
-This is enforced in the UI, not by convention. Do not remove the guard.
 
 ### Before every deploy
 

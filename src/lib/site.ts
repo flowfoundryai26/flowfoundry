@@ -113,9 +113,7 @@ export const NAV: NavItem[] = [
       { label: "How We Work", href: "/how-we-work" },
       { label: "Careers", href: "/careers" },
       { label: "Responsible Automation", href: "/responsible-automation" },
-      { label: "Case Studies", href: "/case-studies" },
       { label: "Insights", href: "/insights" },
-      { label: "LeadPulz AI", href: "/leadpulz" },
     ],
   },
   { label: "Contact", href: "/contact" },
@@ -186,13 +184,6 @@ export const FOUNDER = {
     "API and third-party platform integration",
     "Business process mapping",
   ],
-  /** Platforms personally worked on. Every link resolves to a real page. */
-  work: [
-    { label: "LeadPulz", href: "/case-studies/leadpulz" },
-    { label: "iLoveSurprises", href: "/case-studies/ilovesurprises" },
-    { label: "RepoAtlas", href: "/case-studies/repoatlas" },
-    { label: "FoundryPulse", href: "/case-studies/foundrypulse" },
-  ],
 } as const;
 
 export const TEAM = [
@@ -216,100 +207,6 @@ export const TEAM = [
   },
 ] as const;
 
-/* =========================================================
-   PROJECTS - summary cards. Full detail in content/case-studies.
-========================================================= */
-
-export type Project = {
-  slug: string;
-  name: string;
-  category: string;
-  status: "In development" | "In Validation" | "Live";
-  tone: "indigo" | "cyan" | "violet" | "emerald" | "amber" | "rose";
-  summary: string;
-  highlights: string[];
-  services: string[];
-  href?: string;
-};
-
-export const PROJECTS: Project[] = [
-  {
-    slug: "ilovesurprises",
-    name: "iLoveSurprises",
-    category: "eCommerce platform",
-    status: "In development",
-    tone: "rose",
-    summary:
-      "A Shopify-integrated eCommerce platform with multi-level affiliate commissions, referral tracking, partner dashboards and backend automation.",
-    highlights: [
-      "Shopify integration",
-      "Multi-level commission engine",
-      "Referral attribution",
-      "Partner and admin dashboards",
-      "Payout workflows",
-      "Backend automation",
-    ],
-    services: ["eCommerce", "Custom Software", "Integrations"],
-    href: "/case-studies/ilovesurprises",
-  },
-  {
-    slug: "leadpulz",
-    name: "LeadPulz",
-    category: "AI revenue platform",
-    status: "In development",
-    tone: "indigo",
-    summary:
-      "An AI voice platform for lead qualification, inbound and outbound calling, appointment booking, follow-ups and CRM synchronisation.",
-    highlights: [
-      "AI voice conversations",
-      "Lead qualification",
-      "Appointment booking",
-      "Automated follow-ups",
-      "CRM integrations",
-      "Conversation analytics",
-    ],
-    services: ["AI Agents", "Workflow Automation", "Integrations"],
-    href: "/case-studies/leadpulz",
-  },
-  {
-    slug: "repoatlas",
-    name: "RepoAtlas",
-    category: "AI Developer Tools",
-    status: "In Validation",
-    tone: "cyan",
-    summary:
-      "An AI-powered GitHub repository intelligence platform designed to simplify codebase understanding, automate technical documentation, and help engineering teams keep documentation aligned with code changes.",
-    highlights: [
-      "AI-assisted codebase understanding",
-      "Automated technical documentation",
-      "Documentation drift detection",
-      "Repository-grounded AI Q&A",
-    ],
-    services: ["AI Engineering", "Developer Tools", "Software Automation"],
-    href: "/case-studies/repoatlas",
-  },
-  {
-    slug: "foundrypulse",
-    name: "FoundryPulse",
-    category: "Internal operations platform",
-    status: "In development",
-    tone: "emerald",
-    summary:
-      "The internal platform FlowFoundry runs on: lead tracking, project management, team allocation, client records, tasks and operational reporting.",
-    highlights: [
-      "Lead tracking",
-      "Project management",
-      "Team allocation",
-      "Client management",
-      "Task management",
-      "Operational reporting",
-    ],
-    services: ["Custom Software", "Workflow Automation"],
-    href: "/case-studies/foundrypulse",
-  },
-];
-
-/** Working concept websites, separate from the platforms in development. */
 export type WebsiteDemo = {
   slug: string;
   name: string;

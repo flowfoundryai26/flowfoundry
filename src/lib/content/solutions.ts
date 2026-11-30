@@ -37,7 +37,6 @@ export type Solution = {
   faqs: Faq[];
   relatedSolutions: string[];
   relatedIndustries: string[];
-  relatedCaseStudies: string[];
 };
 
 export const SOLUTIONS: Solution[] = [
@@ -198,7 +197,6 @@ export const SOLUTIONS: Solution[] = [
     ],
     relatedSolutions: ["crm-automation", "whatsapp-automation", "workflow-automation"],
     relatedIndustries: ["dental-clinics", "healthcare-clinics", "real-estate", "local-service-businesses"],
-    relatedCaseStudies: ["leadpulz"],
   },
 
   /* ------------------------------------------------------------------ */
@@ -342,7 +340,6 @@ export const SOLUTIONS: Solution[] = [
     ],
     relatedSolutions: ["ai-voice-agents", "crm-automation", "shopify-automation"],
     relatedIndustries: ["ecommerce", "dental-clinics", "real-estate", "local-service-businesses"],
-    relatedCaseStudies: ["leadpulz", "ilovesurprises"],
   },
 
   /* ------------------------------------------------------------------ */
@@ -488,7 +485,6 @@ export const SOLUTIONS: Solution[] = [
     ],
     relatedSolutions: ["crm-automation", "custom-business-portals", "ai-voice-agents"],
     relatedIndustries: ["local-service-businesses", "real-estate", "ecommerce", "healthcare-clinics"],
-    relatedCaseStudies: ["foundrypulse", "ilovesurprises"],
   },
 
   /* ------------------------------------------------------------------ */
@@ -632,7 +628,6 @@ export const SOLUTIONS: Solution[] = [
     ],
     relatedSolutions: ["workflow-automation", "ai-voice-agents", "whatsapp-automation"],
     relatedIndustries: ["real-estate", "dental-clinics", "local-service-businesses", "healthcare-clinics"],
-    relatedCaseStudies: ["leadpulz", "foundrypulse"],
   },
 
   /* ------------------------------------------------------------------ */
@@ -785,7 +780,6 @@ export const SOLUTIONS: Solution[] = [
     ],
     relatedSolutions: ["workflow-automation", "crm-automation", "shopify-automation"],
     relatedIndustries: ["real-estate", "ecommerce", "local-service-businesses", "healthcare-clinics"],
-    relatedCaseStudies: ["foundrypulse", "repoatlas", "ilovesurprises"],
   },
 
   /* ------------------------------------------------------------------ */
@@ -916,7 +910,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         q: "Can you build multi-level affiliate commissions?",
-        a: "Yes - it is one of the things we are building on iLoveSurprises. The difficult part is not the percentage maths, it is attribution rules, self-referral prevention, clawbacks on returns, and keeping a ledger that reconciles. That is where the design effort goes.",
+        a: "Yes. We can define how referrals are attributed, prevent self-referrals and track commissions in a ledger that accounts for returns.",
       },
       {
         q: "Will this work with WooCommerce instead?",
@@ -929,7 +923,6 @@ export const SOLUTIONS: Solution[] = [
     ],
     relatedSolutions: ["whatsapp-automation", "workflow-automation", "custom-business-portals"],
     relatedIndustries: ["ecommerce", "local-service-businesses"],
-    relatedCaseStudies: ["ilovesurprises"],
   },
 ];
 

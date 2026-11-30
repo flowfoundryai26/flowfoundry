@@ -176,28 +176,6 @@ export default async function Page({ params }: Props) {
                     </li>
                   ))}
                 </ul>
-
-                <div className="mt-12">
-                  <p className="font-mono text-2xs text-muted">
-                    Platforms worked on
-                  </p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {FOUNDER.work.map((w) => (
-                      <li key={w.href}>
-                        <Link
-                          href={w.href}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-xs font-medium text-body transition-colors hover:border-accent/40 hover:text-accent-strong"
-                        >
-                          {w.label}
-                          <ArrowUpRight
-                            className="h-3 w-3"
-                            aria-hidden="true"
-                          />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
               </div>
             </div>
           </Container>

@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import type { Industry } from "@/lib/content/industries";
 import { INDUSTRIES } from "@/lib/content/industries";
 import { SOLUTIONS } from "@/lib/content/solutions";
-import { CASE_STUDIES } from "@/lib/content/case-studies";
 import { PROCESS_STEPS } from "@/lib/site";
 import { Arrow, Button, Container, Eyebrow } from "@/components/ui";
 import { Reveal, Words, fadeUp, scaleIn, stagger } from "@/components/motion";
@@ -39,17 +38,6 @@ export default function IndustryView({ industry: ind }: { industry: Industry }) 
           label: x!.name,
           href: `/solutions/${x!.slug}`,
           note: x!.eyebrow,
-        })),
-    },
-    {
-      title: "Seen in practice",
-      links: ind.relatedCaseStudies
-        .map((slug) => CASE_STUDIES.find((x) => x.slug === slug))
-        .filter((x) => Boolean(x))
-        .map((x) => ({
-          label: x!.name,
-          href: `/case-studies/${x!.slug}`,
-          note: x!.category,
         })),
     },
     {

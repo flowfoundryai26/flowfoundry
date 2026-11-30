@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "@phosphor-icons/react";
-import { Arrow, Button, Chip, Container, Eyebrow, Index, SectionHeading } from "@/components/ui";
+import { Chip, Container, Eyebrow, Index, SectionHeading } from "@/components/ui";
 import { Reveal, Spotlight, fadeUp, scaleIn } from "@/components/motion";
 import { CTA, PageHero, Process } from "@/components/sections";
 
@@ -284,10 +284,10 @@ export default function SolutionsPage() {
         </Container>
       </section>
 
-      {/* INDUSTRIES + LEADPULZ */}
+      {/* INDUSTRIES */}
       <section className="w-full bg-surface pb-8">
         <Container>
-          <Reveal amount={0.3} className="grid gap-5 lg:grid-cols-[1fr_1fr]">
+          <Reveal amount={0.3}>
             <motion.div
               variants={scaleIn}
               className="rounded-2xl border border-line bg-surface-2 p-8 sm:p-10"
@@ -303,29 +303,6 @@ export default function SolutionsPage() {
                 {INDUSTRIES.map((i) => (
                   <Chip key={i}>{i}</Chip>
                 ))}
-              </div>
-            </motion.div>
-
-            <motion.div
-              variants={scaleIn}
-              className="relative overflow-hidden rounded-xl border border-line bg-ink p-8 sm:p-10"
-            >
-              <div className="relative">
-                <Eyebrow dark>LeadPulz</Eyebrow>
-                <h2 className="mt-4 text-[clamp(1.5rem,2.6vw,2rem)] font-medium leading-[1.08] tracking-[-0.025em] text-white">
-                  Looking for voice and revenue automation?
-                </h2>
-                <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-on-dark">
-                  LeadPulz is our AI revenue agent platform for calls, lead
-                  qualification, appointment booking, follow-ups, and
-                  conversation intelligence.
-                </p>
-                <div className="mt-8">
-                  <Button href="/leadpulz" variant="onDark">
-                    Explore LeadPulz
-                    <Arrow />
-                  </Button>
-                </div>
               </div>
             </motion.div>
           </Reveal>

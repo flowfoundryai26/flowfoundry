@@ -15,7 +15,6 @@ export const EVENTS = {
   whatsappClick: "whatsapp_click",
   phoneClick: "phone_click",
   emailClick: "email_click",
-  caseStudyView: "case_study_view",
   servicePageView: "service_page_view",
   articleCtaClick: "article_cta_click",
 } as const;

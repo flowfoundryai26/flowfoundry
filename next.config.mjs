@@ -12,8 +12,8 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: "/case-studies/talkbridge",
-        destination: "/case-studies/repoatlas",
+        source: "/case-studies",
+        destination: "/portfolio",
         permanent: true,
       },
     ];

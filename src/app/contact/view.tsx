@@ -53,7 +53,6 @@ const CHANNELS = [
 ];
 
 const INTEREST_LABELS: Record<string, string> = {
-  leadpulz: "LeadPulz demo",
   "lead-generation": "Lead generation automation",
   sales: "Sales automation",
   support: "Customer support automation",

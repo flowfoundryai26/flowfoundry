@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import type { Solution } from "@/lib/content/solutions";
 import { SOLUTIONS } from "@/lib/content/solutions";
 import { INDUSTRIES } from "@/lib/content/industries";
-import { CASE_STUDIES } from "@/lib/content/case-studies";
 import { Button, Arrow, Container, Eyebrow } from "@/components/ui";
 import { Reveal, Words, fadeUp, stagger, scaleIn } from "@/components/motion";
 import { CTA } from "@/components/sections";
@@ -49,17 +48,6 @@ export default function SolutionView({ solution: s }: { solution: Solution }) {
           label: x!.name,
           href: `/industries/${x!.slug}`,
           note: x!.eyebrow,
-        })),
-    },
-    {
-      title: "Seen in practice",
-      links: s.relatedCaseStudies
-        .map((slug) => CASE_STUDIES.find((x) => x.slug === slug))
-        .filter((x) => Boolean(x))
-        .map((x) => ({
-          label: x!.name,
-          href: `/case-studies/${x!.slug}`,
-          note: x!.category,
         })),
     },
   ];
@@ -311,7 +299,7 @@ export default function SolutionView({ solution: s }: { solution: Solution }) {
         title={`Talk through your ${s.name.toLowerCase()} workflow.`}
         lede="Tell us how the process runs today. We will map what can be automated, what should stay manual, and what it would take to build."
         primary={{ label: "Book consultation", href: "/contact" }}
-        secondary={{ label: "View case studies", href: "/case-studies" }}
+        secondary={{ label: "How we work", href: "/how-we-work" }}
       />
     </div>
   );
