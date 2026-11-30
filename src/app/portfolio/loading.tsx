@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui";
+import { PRODUCTS } from "@/lib/content/products";
 import {
   CardGridSkeleton,
   HeadingSkeleton,
@@ -15,10 +16,9 @@ export default function Loading() {
         <Container>
           <HeadingSkeleton />
           <CardGridSkeleton
-            count={2}
-            columns={2}
+            count={PRODUCTS.length}
             media={false}
-            className="mt-14 lg:mt-18"
+            className="mt-12 lg:mt-16"
           />
         </Container>
       </section>

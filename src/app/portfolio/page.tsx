@@ -6,10 +6,10 @@ import View from "./view";
 
 const PATH = "/portfolio";
 const TRAIL = [{ name: "Portfolio", path: "/portfolio" }];
-const DESCRIPTION = "Explore Ventrivon, FlowFoundry’s startup networking MVP, and Orivyntra, our hospital platform in development, alongside five working website design demos.";
+const DESCRIPTION = "Explore Ventrivon for startup networking, Orivyntra for hospital operations, and the Allocira concept for law firm profit-sharing, plus five website design demos.";
 
 export const metadata = pageMeta({
-  title: "Ventrivon, Orivyntra & Website Design Portfolio",
+  title: "Ventrivon, Orivyntra, Allocira & Website Design Portfolio",
   description: DESCRIPTION,
   path: PATH,
 });

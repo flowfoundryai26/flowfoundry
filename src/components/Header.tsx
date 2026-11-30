@@ -120,7 +120,7 @@ export default function Header() {
             : "border-b border-transparent bg-transparent"
         }`}
       >
-        <div className="mx-auto flex h-[72px] w-full max-w-[1400px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-[72px] w-full max-w-[1400px] items-center justify-between gap-6 px-5 sm:px-8 lg:gap-3 xl:gap-6 xl:px-12">
           <Logo />
 
           {/* Desktop nav */}
@@ -143,7 +143,7 @@ export default function Header() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative z-10 flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-[13.5px] font-medium transition-colors duration-200 ${
+                    className={`relative z-10 flex h-9 items-center gap-1.5 rounded-lg px-2 text-[13.5px] font-medium transition-colors duration-200 xl:px-3.5 ${
                       active || hovered ? "text-fg" : "text-body"
                     }`}
                   >

@@ -12,7 +12,7 @@ export default function PortfolioPage() {
       <PageHero
         eyebrow="Portfolio"
         title="Software products and website design"
-        lede="Meet Ventrivon and Orivyntra, then explore working website concepts for five industries."
+        lede="Meet Ventrivon, Orivyntra and Allocira, then explore working website concepts for five industries."
         primaryCta={{ label: "Book consultation", href: "/contact" }}
         secondaryCta={{ label: "Website design demos", href: "#website-demos" }}
       />

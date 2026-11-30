@@ -12,11 +12,11 @@ export default function ProductSection() {
           title="Products We're Building"
           lede="We build purpose-driven software products designed to simplify complex business operations, improve efficiency, and solve real-world industry challenges."
         />
-        <div className="mt-12 grid auto-rows-fr gap-5 md:grid-cols-2 lg:mt-16 lg:gap-7">
+        <div className="mt-12 grid auto-rows-fr gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 xl:gap-7">
           {PRODUCTS.map((product) => (
-            <article key={product.name} className="flex min-w-0 flex-col rounded-2xl border border-line bg-ink-2 p-6 hover:border-line-strong motion-safe:transition-[border-color,transform] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 sm:p-8 lg:p-10">
+            <article key={product.name} className="flex min-w-0 flex-col rounded-2xl border border-line bg-ink-2 p-6 hover:border-line-strong motion-safe:transition-[border-color,transform] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 xl:p-8">
               <div className="flex items-start justify-between gap-4">
-                <Image src={product.logo} alt={product.logoAlt} width={64} height={64} />
+                <Image src={product.logo} alt={product.logoAlt} width={64} height={64} className="shrink-0" />
                 <Badge variant={product.status === "MVP" ? "live" : "dark"}>{product.status}</Badge>
               </div>
               <p className="mt-7 text-sm text-body">{product.category}</p>

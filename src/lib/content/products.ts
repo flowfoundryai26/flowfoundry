@@ -33,4 +33,21 @@ export const PRODUCTS = [
       "Assisted workflow automation and operational analytics",
     ],
   },
+  {
+    name: "Allocira",
+    category: "LegalTech / Financial Management SaaS",
+    status: "Early Access / In Development",
+    url: "https://allocira.flowfoundryai.in/",
+    logo: "/images/logos/allocira.svg",
+    logoAlt: "Allocira's four ascending white bars on a blue square",
+    description:
+      "We're developing Allocira to help law firms and LLPs track partner earnings and see how each payout is calculated. Managing partners and finance teams can explore the concept preview and join the early-access waitlist.",
+    capabilityLabel: "Planned capabilities",
+    capabilities: [
+      "Track revenue, expenses and each partner's contributions",
+      "Calculate draft payouts using the firm's profit-sharing rules",
+      "Review financial dashboards and individual partner statements",
+      "Keep a payout history with role-based approvals and an audit trail",
+    ],
+  },
 ] as const;

@@ -110,10 +110,11 @@ Each solution is positioned around the relationship between process, logic, data
 
 ### 4. Product and Website Design Portfolio
 
-The homepage and `/portfolio` feature two proprietary products built by FlowFoundry AI Solutions.
+The homepage and `/portfolio` feature three proprietary products built by FlowFoundry AI Solutions.
 
 - **Ventrivon (MVP)** connects founders, mentors and independent professionals through member discovery, messaging and mentor-led learning. [Explore Ventrivon](https://ventrivon.flowfoundryai.in/)
 - **Orivyntra (In Development)** is a modular hospital management platform in early development. Hospital teams can register for early access and give feedback on proposed workflows. [Explore Orivyntra](https://orivyntra.flowfoundryai.in/)
+- **Allocira (Early Access / In Development)** — Simplifying partner profit-sharing and financial transparency for law firms. Managing partners and finance teams can explore the concept preview and join the waitlist. Planned features include configurable payout rules, expense and contribution tracking, partner statements and an audit trail. [Explore Allocira](https://allocira.flowfoundryai.in/)
 
 The website design showcase at `/portfolio#website-demos` contains five working concepts for dental, beauty, restaurant, real estate and education businesses.
 

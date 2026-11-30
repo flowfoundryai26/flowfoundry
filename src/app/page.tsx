@@ -10,7 +10,7 @@ export const metadata = pageMeta({
   title: "FlowFoundry | AI, Websites & Custom Software",
   absoluteTitle: true,
   description:
-    "FlowFoundry builds AI agents, automation, business websites and custom software. Explore Ventrivon, Orivyntra and our website design demos, or book a consultation.",
+    "FlowFoundry builds AI agents, automation, websites and custom software. Explore Ventrivon, Orivyntra, Allocira and our website design demos, or book a consultation.",
   path: PATH,
 });
 
