@@ -114,7 +114,6 @@ export function About() {
             fill
             sizes="(max-width: 760px) 92vw, 40vw"
           />
-          <figcaption className="photo-label">AI-generated editorial image</figcaption>
         </figure>
         <div>
           <p className="overline">About FlowFoundry</p>
