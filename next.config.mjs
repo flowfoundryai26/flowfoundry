@@ -1,8 +1,5 @@
-import { dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-// Pin Turbopack's root to this directory. Without it, Next walks up and finds
-// the stray package-lock.json in React-Apps/ (outside this git repo) and warns.
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 const projectRoot = dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
@@ -10,13 +7,26 @@ const nextConfig = {
   reactStrictMode: true,
   turbopack: { root: projectRoot },
   async redirects() {
-    return [
-      {
-        source: "/case-studies",
-        destination: "/portfolio",
-        permanent: true,
-      },
+    const routes = [
+      ["/case-studies/:path*", "work"],
+      ["/portfolio", "work"],
+      ["/about", "about"],
+      ["/services/web-design", "service-websites"],
+      ["/services/:path*", "services"],
+      ["/solutions/:path*", "services"],
+      ["/industries/:path*", "industries"],
+      ["/how-we-work", "process"],
+      ["/responsible-automation", "approach"],
+      ["/insights/:path*", "faq"],
+      ["/authors/:path*", "founder"],
+      ["/contact", "contact"],
+      ["/thank-you", "contact"],
     ];
+    return routes.map(([source, anchor]) => ({
+      source,
+      destination: "/#" + anchor,
+      permanent: true,
+    }));
   },
 };
 export default nextConfig;

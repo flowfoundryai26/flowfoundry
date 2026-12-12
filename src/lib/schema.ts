@@ -14,7 +14,7 @@ import { PRODUCTS } from "./content/products";
 
 const ORG_ID = `${SITE.url}/#organization`;
 const WEBSITE_ID = `${SITE.url}/#website`;
-export const FOUNDER_ID = `${SITE.url}/authors/${FOUNDER.slug}#person`;
+export const FOUNDER_ID = `${SITE.url}/#founder`;
 
 /** Strip keys whose value is empty/undefined so we never emit `"sameAs": []`. */
 function clean<T extends Record<string, unknown>>(obj: T): T {
@@ -41,7 +41,7 @@ export const organizationSchema = () =>
     email: SITE.email,
     telephone: SITE.whatsapp,
     description: SITE.description,
-    slogan: "Systems built around the way your business works.",
+    slogan: "Build Once. Automate Repeatedly.",
     logo: {
       "@type": "ImageObject",
       url: abs("/logo.png"),
@@ -83,7 +83,7 @@ export const founderSchema = () =>
     givenName: "Sri Harsha",
     jobTitle: FOUNDER.shortRole,
     description: FOUNDER.bio,
-    url: abs(`/authors/${FOUNDER.slug}`),
+    url: abs("/#founder"),
     image: abs(FOUNDER.avatar),
     worksFor: { "@id": ORG_ID },
     knowsAbout: [...FOUNDER.expertise],

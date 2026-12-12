@@ -1,14 +1,12 @@
 "use client";
 
-import { useState, useRef, useEffect, useId } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   GraduationCap,
   GitBranch,
-  Cpu,
   Clock,
-  Buildings,
   FilePdf,
   UploadSimple,
   ArrowRight,
@@ -23,21 +21,18 @@ import {
   ShareNetwork,
   Check,
   X,
-  EnvelopeSimple,
   ShieldCheck,
   User,
   Users,
   Briefcase,
-  MapPin,
   Calendar,
 } from "@phosphor-icons/react";
 import { Container, Eyebrow, LiveDot, buttonClass } from "@/components/ui";
-import { Reveal, Words, fadeUp, scaleIn, stagger, EASE } from "@/components/motion";
-import { CAREERS_CONFIG, InternshipTrack } from "@/lib/careers-config";
-import { SITE } from "@/lib/site";
+import { Reveal, Words, fadeUp, stagger, EASE } from "@/components/motion";
+import { CAREERS_CONFIG } from "@/lib/careers-config";
 
-export default function CareersView() {
-  const [selectedTrackId, setSelectedTrackId] = useState<string>("software-ai-engineering");
+export default function CareersView({ initialTrack }: { initialTrack: string }) {
+  const [selectedTrackId, setSelectedTrackId] = useState(initialTrack);
   const [copiedId, setCopiedId] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
   const tracksRef = useRef<HTMLDivElement>(null);
@@ -53,7 +48,7 @@ export default function CareersView() {
     degree: "",
     currentYear: "3rd Year",
     graduationYear: "",
-    trackId: "software-ai-engineering",
+    trackId: initialTrack,
     technicalSkills: "",
     githubUrl: "",
     linkedinUrl: "",
@@ -77,18 +72,6 @@ export default function CareersView() {
 
   // FAQ State
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  // Handle URL hash / query on mount
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const urlParams = new URLSearchParams(window.location.search);
-      const trackParam = urlParams.get("track");
-      if (trackParam && CAREERS_CONFIG.tracks.some((t) => t.id === trackParam)) {
-        setSelectedTrackId(trackParam);
-        setForm((prev) => ({ ...prev, trackId: trackParam }));
-      }
-    }
-  }, []);
 
   const scrollToForm = (trackId?: string) => {
     if (trackId) {
@@ -287,7 +270,7 @@ export default function CareersView() {
         applicationId: json.applicationId || "FFA-APP",
         message: json.message,
       });
-    } catch (err: unknown) {
+    } catch {
       setSubmissionStatus("error");
       setErrorMessage("Network connection error. Please verify your connection and try again.");
     }

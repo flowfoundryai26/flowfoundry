@@ -1,5 +1,7 @@
 # FlowFoundry SEO Runbook
 
+The indexing plan below records the earlier multi-page website. For the single-page release, submit the sitemap at `/sitemap.xml` and request indexing for the homepage. Legacy marketing URLs permanently redirect to relevant homepage sections. The current route inventory lives in `src/app/sitemap.ts` and `next.config.mjs`.
+
 Operational reference for search, indexing, authority and content.
 Last updated: 2026-09-25
 

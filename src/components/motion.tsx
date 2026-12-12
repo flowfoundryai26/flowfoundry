@@ -2,18 +2,10 @@
 
 import {
   motion,
-  useMotionValue,
-  useSpring,
-  useInView,
-  useReducedMotion,
   type Variants,
   type MotionProps,
 } from "framer-motion";
 import {
-  useEffect,
-  useRef,
-  useState,
-  type ComponentPropsWithoutRef,
   type ReactNode,
 } from "react";
 
@@ -118,129 +110,5 @@ export function Words({
     >
       {text}
     </motion.span>
-  );
-}
-
-/* =========================================================
-   TILT / SPOTLIGHT - now plain containers.
-
-   Both used to track the cursor: Tilt rotated the card in 3D and
-   painted a 420px white radial under the pointer, Spotlight lit its
-   border with a blue glow. Three cursor-following effects on one
-   page is a trend, not a design, and neither told the reader
-   anything. The components stay so call sites compile; the hover
-   state that matters now lives on the element itself.
-========================================================= */
-
-export function Tilt({
-  children,
-  className = "",
-  max = 7,
-}: {
-  children: ReactNode;
-  className?: string;
-  max?: number;
-}) {
-  void max;
-  return <div className={`relative ${className}`}>{children}</div>;
-}
-
-export function Spotlight({
-  children,
-  className = "",
-  dark = false,
-  ...rest
-}: {
-  children: ReactNode;
-  className?: string;
-  dark?: boolean;
-} & ComponentPropsWithoutRef<"div">) {
-  void dark;
-  return (
-    <div
-      className={`relative transition-colors duration-200 ${className}`}
-      {...rest}
-    >
-      {children}
-    </div>
-  );
-}
-
-/* =========================================================
-   COUNTER - a changed number tweens to its new value
-========================================================= */
-
-export function Counter({
-  to,
-  suffix = "",
-  prefix = "",
-  decimals = 0,
-  className = "",
-}: {
-  to: number;
-  suffix?: string;
-  prefix?: string;
-  decimals?: number;
-  className?: string;
-}) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
-  const reduce = useReducedMotion();
-  const mv = useMotionValue(0);
-  const spring = useSpring(mv, { stiffness: 90, damping: 26, mass: 1 });
-  const [display, setDisplay] = useState("0");
-
-  useEffect(() => {
-    if (!inView) return;
-    if (reduce) {
-      setDisplay(to.toFixed(decimals));
-      return;
-    }
-    mv.set(to);
-  }, [inView, mv, to, reduce, decimals]);
-
-  useEffect(() => {
-    const unsub = spring.on("change", (v) => setDisplay(v.toFixed(decimals)));
-    return unsub;
-  }, [spring, decimals]);
-
-  return (
-    <span ref={ref} className={`tnum ${className}`}>
-      {prefix}
-      {display}
-      {suffix}
-    </span>
-  );
-}
-
-/* =========================================================
-   MARQUEE - the integrations strip.
-
-   The one loop left on the page, and it earns it: the strip is
-   wider than the window, so the loop is how the rest of the marks
-   are reachable. It pauses on hover.
-========================================================= */
-
-export function Marquee({
-  children,
-  duration = 40,
-  className = "",
-}: {
-  children: ReactNode;
-  duration?: number;
-  className?: string;
-}) {
-  return (
-    <div
-      className={`marquee w-full overflow-hidden ${className}`}
-      style={{ "--marquee-duration": `${duration}s` } as React.CSSProperties}
-    >
-      <div className="marquee-track">
-        <div className="flex shrink-0 items-center">{children}</div>
-        <div className="flex shrink-0 items-center" aria-hidden="true">
-          {children}
-        </div>
-      </div>
-    </div>
   );
 }

@@ -1,17 +1,16 @@
 import JsonLd from "@/components/JsonLd";
 import { pageMeta } from "@/lib/seo";
 import { graph, productListSchema, webPageSchema } from "@/lib/schema";
-import View from "./view";
+import Home from "./view";
 
-const PATH = "/";
-
+const description =
+  "Explore founder-led AI automation, websites and custom software from FlowFoundry AI Solutions in Greater Vijayawada. View working products and book a consultation.";
 
 export const metadata = pageMeta({
-  title: "FlowFoundry | AI, Websites & Custom Software",
+  title: "FlowFoundry AI Solutions | AI, Automation & Software",
   absoluteTitle: true,
-  description:
-    "FlowFoundry builds AI agents, automation, websites and custom software. Explore Ventrivon, Orivyntra, Allocira and our website design demos, or book a consultation.",
-  path: PATH,
+  description,
+  path: "/",
 });
 
 export default function Page() {
@@ -20,14 +19,14 @@ export default function Page() {
       <JsonLd
         data={graph(
           webPageSchema({
-            path: PATH,
+            path: "/",
             name: "FlowFoundry AI Solutions",
-            description: "AI agents, automation, custom software and responsive business websites built around your goals.",
+            description,
           }),
-          productListSchema(PATH)
+          productListSchema("/"),
         )}
       />
-      <View />
+      <Home />
     </>
   );
 }

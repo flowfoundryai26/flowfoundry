@@ -1,6 +1,11 @@
 import JsonLd from "@/components/JsonLd";
 import { pageMeta } from "@/lib/seo";
-import { breadcrumbSchema, faqSchema, graph, webPageSchema } from "@/lib/schema";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  graph,
+  webPageSchema,
+} from "@/lib/schema";
 import { CAREERS_CONFIG } from "@/lib/careers-config";
 import CareersView from "./view";
 
@@ -15,7 +20,15 @@ export const metadata = pageMeta({
   absoluteTitle: true,
 });
 
-export default function CareersPage() {
+export default async function CareersPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ track?: string }>;
+}) {
+  const { track } = await searchParams;
+  const initialTrack =
+    CAREERS_CONFIG.tracks.find((t) => t.id === track)?.id ??
+    "software-ai-engineering";
   return (
     <>
       <JsonLd
@@ -28,10 +41,10 @@ export default function CareersPage() {
             breadcrumb: TRAIL,
           }),
           breadcrumbSchema(PATH, TRAIL),
-          faqSchema(PATH, CAREERS_CONFIG.faqs)
+          faqSchema(PATH, CAREERS_CONFIG.faqs),
         )}
       />
-      <CareersView />
+      <CareersView initialTrack={initialTrack} />
     </>
   );
 }

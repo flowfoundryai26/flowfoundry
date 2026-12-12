@@ -1,6 +1,4 @@
-"use client";
-
-import { Legal } from "@/components/sections";
+import { Legal } from "@/components/Legal";
 
 const SECTIONS = [
   {

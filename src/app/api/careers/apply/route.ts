@@ -177,8 +177,7 @@ export async function POST(req: NextRequest) {
     try {
       storedResume = await saveResumeFile(
         resumeBuffer,
-        resumeFile!.name,
-        resumeFile!.type || "application/pdf"
+        resumeFile!.name
       );
     } catch (fileErr: unknown) {
       return NextResponse.json(

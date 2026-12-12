@@ -54,120 +54,6 @@ export const waLink = (text: string = SITE.whatsappMessage) =>
     text
   )}`;
 
-/* =========================================================
-   NAVIGATION
-========================================================= */
-
-export type NavItem = {
-  label: string;
-  href: string;
-  badge?: string;
-  children?: { label: string; href: string }[];
-};
-
-export const NAV: NavItem[] = [
-  { label: "Home", href: "/" },
-  {
-    label: "Solutions",
-    href: "/solutions",
-    children: [
-      { label: "AI Voice Agents", href: "/solutions/ai-voice-agents" },
-      { label: "WhatsApp Automation", href: "/solutions/whatsapp-automation" },
-      { label: "Workflow Automation", href: "/solutions/workflow-automation" },
-      { label: "CRM Automation", href: "/solutions/crm-automation" },
-      {
-        label: "Custom Business Portals",
-        href: "/solutions/custom-business-portals",
-      },
-      { label: "Shopify Automation", href: "/solutions/shopify-automation" },
-    ],
-  },
-  {
-    label: "Industries",
-    href: "/industries",
-    children: [
-      { label: "Dental Clinics", href: "/industries/dental-clinics" },
-      { label: "Healthcare Clinics", href: "/industries/healthcare-clinics" },
-      { label: "Real Estate", href: "/industries/real-estate" },
-      { label: "eCommerce", href: "/industries/ecommerce" },
-      {
-        label: "Local Service Businesses",
-        href: "/industries/local-service-businesses",
-      },
-    ],
-  },
-  {
-    label: "Services",
-    href: "/services",
-    children: [
-      { label: "Website Design & Development", href: "/services/web-design" },
-      { label: "All Services", href: "/services" },
-    ],
-  },
-  { label: "Portfolio", href: "/portfolio" },
-  {
-    label: "Company",
-    href: "/about",
-    children: [
-      { label: "About FlowFoundry", href: "/about" },
-      { label: "How We Work", href: "/how-we-work" },
-      { label: "Careers", href: "/careers" },
-      { label: "Responsible Automation", href: "/responsible-automation" },
-      { label: "Insights", href: "/insights" },
-    ],
-  },
-  { label: "Contact", href: "/contact" },
-];
-
-/* =========================================================
-   INTEGRATIONS
-========================================================= */
-
-export const INTEGRATIONS = [
-  "HubSpot", "Salesforce", "Zoho", "GoHighLevel",
-  "Google Calendar", "Microsoft Outlook", "Calendly", "WhatsApp",
-  "Twilio", "Shopify", "WooCommerce", "Stripe",
-  "Google Sheets", "Supabase", "Slack", "REST APIs",
-] as const;
-
-/**
- * The subset of INTEGRATIONS we can show as a real brand mark. Simple Icons
- * delisted Salesforce, Twilio and Slack on trademark grounds, so those stay
- * in the list above (schema, copy, the About orbit) but are not rendered as
- * logos - a text wordmark sitting among real logos looks broken.
- * Files: public/images/logos/<slug>.svg, single-colour white.
- */
-export const INTEGRATION_LOGOS = [
-  { name: "HubSpot", slug: "hubspot" },
-  // Optical sizing: every Simple Icons glyph sits in a 24x24 box, but a few
-  // brands are wide wordmarks rather than square icons, so their ink ends up
-  // a fraction of the height of the others. `scale` evens out the weight.
-  { name: "Zoho", slug: "zoho", scale: 1.9 },
-  { name: "Shopify", slug: "shopify" },
-  { name: "WooCommerce", slug: "woocommerce", scale: 2.1 },
-  { name: "Stripe", slug: "stripe" },
-  { name: "WhatsApp", slug: "whatsapp" },
-  { name: "Google Calendar", slug: "googlecalendar" },
-  { name: "Google Sheets", slug: "googlesheets" },
-  { name: "Calendly", slug: "calendly" },
-  { name: "Supabase", slug: "supabase" },
-] as const satisfies ReadonlyArray<{
-  name: string;
-  slug: string;
-  scale?: number;
-}>;
-
-/** The systems we connect rather than replace. Drives the homepage trust section. */
-export const EXISTING_STACK = [
-  "CRM", "WhatsApp", "Email", "Calendars", "Shopify",
-  "Google Sheets", "Internal tools", "Payment systems",
-  "Customer databases", "APIs",
-] as const;
-
-/* =========================================================
-   PEOPLE
-========================================================= */
-
 export const FOUNDER = {
   slug: "sri-harsha",
   name: "Sri Harsha M",
@@ -185,27 +71,6 @@ export const FOUNDER = {
     "Business process mapping",
   ],
 } as const;
-
-export const TEAM = [
-  {
-    name: "Sri Harsha M",
-    role: "Founder & CTO",
-    place: "Vijayawada, Andhra Pradesh",
-    avatar: "/images/team/harsha.webp",
-  },
-  {
-    name: "Ajay",
-    role: "Backend Developer",
-    place: "Vijayawada, Andhra Pradesh",
-    avatar: "/images/team/ajay.webp",
-  },
-  {
-    name: "Ravi Vaghela",
-    role: "Business Development Executive",
-    place: "Ahmedabad, Gujarat",
-    avatar: "/images/team/Ravi.jpeg",
-  },
-] as const;
 
 export type WebsiteDemo = {
   slug: string;
@@ -270,27 +135,3 @@ export const WEBSITE_DEMOS: WebsiteDemo[] = [
     status: "Concept Demo",
   },
 ];
-
-/* =========================================================
-   HOW WE WORK - the 8-step delivery process
-========================================================= */
-
-export const PROCESS_STEPS = [
-  { number: "01", title: "Discovery", body: "Understand the existing process, the tools already in use, and where the real bottleneck sits." },
-  { number: "02", title: "Workflow mapping", body: "Map the conversations, data, business rules and actions that make up the workflow today." },
-  { number: "03", title: "Solution architecture", body: "Decide what should be automated, what should be integrated, and what needs to be custom-built." },
-  { number: "04", title: "Build", body: "Develop the AI agents, automation logic or software the architecture calls for." },
-  { number: "05", title: "Integration", body: "Connect the solution to the CRM, calendars, databases and channels you already run." },
-  { number: "06", title: "Testing", body: "Test the workflow end to end, including edge cases, failure paths and access permissions." },
-  { number: "07", title: "Launch", body: "Deploy with monitoring and a rollback path, and hand over documentation." },
-  { number: "08", title: "Optimisation", body: "Monitor real usage, measure against the original bottleneck, and refine." },
-] as const;
-
-/** Trust microcopy reused across pages. Factual, never absolute. */
-export const TRUST_LINES = [
-  "Built around your existing workflow.",
-  "Integrates with the tools your team already uses.",
-  "Start with one workflow and expand as needed.",
-  "Designed around a measurable operational problem.",
-  "Human oversight wherever your workflow requires it.",
-] as const;

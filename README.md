@@ -1,5 +1,15 @@
 # FlowFoundry AI Solutions
 
+## Current website
+
+The homepage is the agency’s single marketing page. Its main navigation links to `#home`, `#about`, `#services`, `#work`, `#process` and `#contact`. Careers, privacy and terms retain their own URLs. Permanent redirects for earlier marketing routes are in `next.config.mjs`.
+
+Service descriptions, industries, process steps and FAQs live in `src/lib/studio.ts`. The portfolio combines the iLoveSurprises storefront, three internal products and five website demonstrations. Optimized local media live under `public/images`.
+
+The consultation form posts to `/api/consultation` and displays confirmation after SMTP accepts the enquiry. It uses the same SMTP configuration as recruitment email. Visitors can also hand their enquiry to WhatsApp or their email app.
+
+Run `npm run lint`, `npm run build` and `npm run typecheck` to check the site. The sections below document the earlier multi-page release.
+
 > Production-ready corporate website for FlowFoundry AI Solutions — showcasing AI agents, voice automation, workflow automation, custom software, integrations, and connected business systems.
 
 FlowFoundry AI Solutions is a modern business technology website built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**. It presents FlowFoundry's engineering capabilities, business solutions, team, website design portfolio, legal pages, and client inquiry experience in a responsive B2B SaaS-style interface.

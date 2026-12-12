@@ -1,165 +1,54 @@
 import { ImageResponse } from "next/og";
 
-/**
- * The social preview card, rendered on demand at /og.png.
- *
- * Previously og:image pointed at /images/logo.webp and twitter:image at
- * /images/og-image.webp — neither file existed, so every share rendered a
- * blank card. Generating it here means the URL can never 404 and the card
- * always matches the current brand.
- */
 export const runtime = "nodejs";
-const contentType = "image/png";
-const size = { width: 1200, height: 630 };
-
-// Cache hard at the edge — the output only changes when this file does.
 export const revalidate = 86400;
 
 export function GET() {
   return new ImageResponse(
-    (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        width: "100%",
+        height: "100%",
+        padding: "64px 76px",
+        background: "#fbfaf6",
+        color: "#18212b",
+      }}
+    >
       <div
         style={{
-          width: "100%",
-          height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#131210",
-          padding: "72px 80px",
-          position: "relative",
+          alignItems: "center",
+          fontSize: 32,
+          color: "#204fbd",
         }}
       >
-        {/* Grid field, faded toward the right — mirrors the site heroes */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage:
-              "linear-gradient(rgba(239,233,222,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(239,233,222,0.05) 1px, transparent 1px)",
-            backgroundSize: "72px 72px",
-          }}
-        />
-        {/* Single accent wash, low saturation. No neon, no purple. */}
-        <div
-          style={{
-            position: "absolute",
-            right: -140,
-            top: -140,
-            width: 620,
-            height: 620,
-            borderRadius: 999,
-            background:
-              "radial-gradient(circle, rgba(232,135,60,0.16) 0%, rgba(19,18,16,0) 68%)",
-          }}
-        />
-
-        {/* Wordmark */}
-        <div
-          style={{ display: "flex", alignItems: "center", gap: 18, zIndex: 1 }}
-        >
-          <div
-            style={{
-              width: 12,
-              height: 44,
-              background: "#e8873c",
-              borderRadius: 2,
-            }}
-          />
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div
-              style={{
-                fontSize: 27,
-                fontWeight: 600,
-                color: "#efe9de",
-                letterSpacing: "-0.02em",
-                lineHeight: 1,
-              }}
-            >
-              FlowFoundry
-            </div>
-            <div
-              style={{
-                fontSize: 13,
-                color: "#8a847a",
-                letterSpacing: "0.02em",
-                marginTop: 7,
-              }}
-            >
-              AI Solutions
-            </div>
-          </div>
-        </div>
-
-        {/* Statement */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            zIndex: 1,
-            maxWidth: 940,
-          }}
-        >
-          <div
-            style={{
-              fontSize: 68,
-              fontWeight: 500,
-              color: "#efe9de",
-              letterSpacing: "-0.035em",
-              lineHeight: 1.04,
-            }}
-          >
-            Scale your business without scaling repetitive work
-          </div>
-          <div
-            style={{
-              fontSize: 27,
-              color: "#aaa398",
-              marginTop: 26,
-              lineHeight: 1.45,
-              maxWidth: 820,
-            }}
-          >
-            AI agents, automation, custom software and integrations built around
-            the way your business already works.
-          </div>
-        </div>
-
-        {/* Capability rail */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 16,
-            zIndex: 1,
-            fontSize: 17,
-            color: "#8a847a",
-            letterSpacing: "0.02em",
-          }}
-        >
-          {["AI Agents", "Automation", "Custom Software", "Integrations"].map(
-            (label, i) => (
-              <div
-                key={label}
-                style={{ display: "flex", alignItems: "center", gap: 16 }}
-              >
-                {i > 0 ? (
-                  <div
-                    style={{
-                      width: 4,
-                      height: 4,
-                      borderRadius: 999,
-                      background: "rgba(239,233,222,0.24)",
-                    }}
-                  />
-                ) : null}
-                <div>{label}</div>
-              </div>
-            )
-          )}
-        </div>
+        FlowFoundry AI Solutions
       </div>
-    ),
-    size
+      <div
+        style={{
+          display: "flex",
+          fontSize: 78,
+          letterSpacing: "-4px",
+          lineHeight: 1.03,
+          maxWidth: 1050,
+        }}
+      >
+        Building Intelligent Software for a Better Digital Future.
+      </div>
+      <div
+        style={{
+          display: "flex",
+          borderTop: "1px solid #bfc5c8",
+          paddingTop: 20,
+          fontSize: 26,
+        }}
+      >
+        Build Once. Automate Repeatedly.
+      </div>
+    </div>,
+    { width: 1200, height: 630 },
   );
 }

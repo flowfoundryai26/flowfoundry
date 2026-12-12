@@ -52,8 +52,7 @@ export function validatePdfBytes(buffer: Buffer): boolean {
  */
 export async function saveResumeFile(
   buffer: Buffer,
-  originalName: string,
-  declaredMimeType: string
+  originalName: string
 ): Promise<StoredResumeRef> {
   const MAX_SIZE = 5 * 1024 * 1024; // 5 MB
   if (buffer.length > MAX_SIZE) {

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import "./studio.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
@@ -13,15 +14,17 @@ import {
   websiteSchema,
 } from "@/lib/schema";
 
-const geist = Geist({
-  subsets: ["latin"],
+const geist = localFont({
+  src: "./fonts/geist-latin.woff2",
+  weight: "100 900",
   variable: "--font-geist",
   display: "swap",
   preload: true,
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
+const geistMono = localFont({
+  src: "./fonts/geist-mono-latin.woff2",
+  weight: "100 900",
   variable: "--font-geist-mono",
   display: "swap",
   preload: false, // mono is used for small labels only - not needed for first paint
@@ -98,8 +101,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   // No maximumScale cap below 5 and no user-scalable=no — pinch zoom must work.
   maximumScale: 5,
-  themeColor: "#131210",
-  colorScheme: "dark",
+  themeColor: "#fbfaf6",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -109,13 +112,9 @@ export default function RootLayout({
     <html
       lang="en-IN"
       className={`${geist.variable} ${geistMono.variable}`}
-      suppressHydrationWarning
-      style={{ backgroundColor: "#131210" }}
+      data-scroll-behavior="smooth"
     >
-      <body
-        suppressHydrationWarning
-        className="min-h-dvh bg-ink font-sans text-body antialiased"
-      >
+      <body className="min-h-dvh font-sans antialiased">
         <a
           href="#main"
           className="
@@ -135,9 +134,7 @@ export default function RootLayout({
 
         <Header />
 
-        <main id="main" className="relative bg-surface">
-          {children}
-        </main>
+        <main id="main">{children}</main>
 
         <Footer />
 
