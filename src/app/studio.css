@@ -414,23 +414,6 @@ body {
   aspect-ratio: 1.22;
   border-radius: 2px;
 }
-.image-stamp {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  background: var(--studio-blue);
-  color: white;
-  padding: 12px 18px;
-  font-size: 32px;
-  line-height: 1.2;
-  font-weight: 600;
-  letter-spacing: -3px;
-}
-.image-stamp span {
-  font-weight: 300;
-  font-size: 22px;
-  margin-inline: 2px;
-}
 .text-link {
   display: inline-block;
   margin-top: 18px;
@@ -687,6 +670,13 @@ body {
 }
 .approach {
   background: #202f40;
+}
+.approach-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 26px;
+  border-radius: 2px;
 }
 .approach :is(h2, h3) {
   color: white;
@@ -1084,7 +1074,7 @@ body {
   .tech-line li {
     font-size: 15px;
   }
-  .about-grid > div:first-child {
+  .about-grid > :first-child {
     order: 2;
   }
   .about-image {
@@ -1093,7 +1083,7 @@ body {
   .service-photo {
     position: relative;
     top: auto;
-    aspect-ratio: 2.35;
+    aspect-ratio: 1.25;
   }
   .service-layout {
     margin-top: 24px;

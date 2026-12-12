@@ -41,8 +41,8 @@ export function Hero() {
         <figure className="hero-figure">
           <div className="hero-frame">
             <Image
-              src="/images/studio/robotics.webp"
-              alt="Original editorial illustration of an orange industrial robot arm in a sunlit workshop"
+              src="/images/studio/glass-circuit.webp"
+              alt="Frosted glass structures linked by blue fiber-optic lines"
               fill
               preload
               sizes="(max-width: 760px) 93vw, 47vw"
@@ -50,7 +50,7 @@ export function Hero() {
             <span className="picture-tick tl" aria-hidden="true" />
             <span className="picture-tick br" aria-hidden="true" />
             <div className="fig-tag">
-              <i /> AUTOMATION STUDY
+              <i /> ARCHITECTURE STUDY
             </div>
           </div>
           <figcaption>
@@ -107,17 +107,15 @@ export function About() {
   return (
     <section id="about" className="studio-section">
       <div className="studio-wrap about-grid">
-        <div className="about-image photo-reveal">
+        <figure className="about-image photo-reveal">
           <Image
-            src="/images/studio/workspace.webp"
-            alt="Daylight across a workspace with desks and plants"
+            src="/images/studio/engineering-collaboration.webp"
+            alt="Two engineers reviewing code and mobile wireframes together at a sunlit desk"
             fill
             sizes="(max-width: 760px) 92vw, 40vw"
           />
-          <span className="image-stamp" aria-hidden="true">
-            F<span>∕</span>F
-          </span>
-        </div>
+          <figcaption className="photo-label">AI-generated editorial image</figcaption>
+        </figure>
         <div>
           <p className="overline">About FlowFoundry</p>
           <h2>
@@ -150,14 +148,12 @@ export function Industries() {
           Built for the way <em>you work.</em>
         </h2>
         <div className="industry-grid">
-          {industries.map(([name, photo, body]) => (
+          {industries.map(([name, photo, body, alt]) => (
             <article key={name}>
               <div className="industry-photo photo-reveal">
                 <Image
                   src={"/images/studio/" + photo + ".webp"}
-                  alt={
-                    "Editorial photography illustrating " + name.toLowerCase()
-                  }
+                  alt={alt ?? ""}
                   fill
                   sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw"
                 />
@@ -195,6 +191,14 @@ export function Approach() {
           <h2>
             Clarity from the <em>first conversation.</em>
           </h2>
+          <Image
+            className="approach-image"
+            src="/images/studio/steel-sphere.webp"
+            alt="Blue light illuminating a brushed steel sphere on a reflective surface"
+            width={1280}
+            height={640}
+            sizes="(max-width: 760px) 90vw, 40vw"
+          />
         </div>
         <div className="principles">
           {items.map(([title, body]) => (

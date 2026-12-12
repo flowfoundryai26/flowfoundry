@@ -11,16 +11,16 @@ export const services = [
   {
     id: "websites",
     title: "Website Development",
-    photo: "development",
-    alt: "Laptop and design tools on a wooden desk",
+    photo: "modular-cube",
+    alt: "Translucent modular blocks lit in blue and gold assembling into a cube",
     body: "Responsive business websites with clear navigation, thoughtful content and accessible enquiry forms.",
     benefit: "Help visitors find the right service and start a conversation.",
   },
   {
     id: "commerce",
     title: "E-commerce Development",
-    photo: "retail",
-    alt: "Merchandise arranged inside a retail store",
+    photo: "retail-checkout",
+    alt: "Tablet displaying an online checkout beside a leather bag and stylus",
     body: "Storefronts that connect product discovery with checkout, fulfilment and customer updates.",
     benefit: "Give customers a clearer path from browsing to purchase.",
   },
@@ -69,8 +69,8 @@ export const services = [
   {
     id: "healthcare",
     title: "Healthcare Technology Solutions",
-    photo: "healthcare",
-    alt: "A bright healthcare facility corridor",
+    photo: "healthcare-tablet",
+    alt: "A clinician holding a tablet with a medical dashboard in a hospital corridor",
     body: "Map appointment queues, reception workflows and departmental handoffs before designing the software around them.",
     benefit:
       "Help clinic staff coordinate administrative work with clearer records.",
@@ -80,18 +80,21 @@ export const services = [
 export const industries = [
   [
     "Healthcare",
-    "healthcare",
+    "healthcare-tablet",
     "Connect reception, appointments and department handoffs so staff can follow each administrative task.",
+    "A clinician holding a tablet with a medical dashboard in a hospital corridor",
   ],
   [
     "Retail & E-commerce",
-    "retail",
+    "retail-checkout",
     "Bring catalogue, order updates and customer enquiries into a connected shopping experience.",
+    "Tablet displaying an online checkout beside a leather bag and stylus",
   ],
   [
     "Professional Services",
-    "strategy",
+    "professional-analytics",
     "Route enquiries to the right specialist and track approvals through to delivery.",
+    "An analytics dashboard on a laptop beside a coffee and an open notebook",
   ],
   [
     "Hospitality",
