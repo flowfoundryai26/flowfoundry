@@ -1,17 +1,23 @@
 import { getTransporter } from "@/lib/mail";
 import { SITE } from "@/lib/site";
 import { checkRateLimit, hashIp } from "@/lib/careers/rate-limit";
-import { parseEnquiry, formatEnquiry } from "@/lib/enquiry";
+import { validateEnquiry, formatEnquiry } from "@/lib/enquiry";
 
 export async function POST(request: Request) {
   if (!request.headers.get("content-type")?.includes("application/json"))
     return new Response(null, { status: 415 });
   if (Number(request.headers.get("content-length")) > 32768)
     return new Response(null, { status: 413 });
-  const enquiry = parseEnquiry(await request.json().catch(() => null));
-  if (!enquiry)
+  const input = await request.json().catch(() => null);
+  if (input?.website)
     return Response.json(
-      { error: "Please check all seven fields and use a valid email address." },
+      { error: "Unable to accept this enquiry." },
+      { status: 400 },
+    );
+  const { values: enquiry, errors } = validateEnquiry(input);
+  if (Object.keys(errors).length)
+    return Response.json(
+      { error: "Please review the highlighted fields.", errors },
       { status: 400 },
     );
 

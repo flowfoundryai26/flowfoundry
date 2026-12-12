@@ -13,67 +13,143 @@ export const services = [
     title: "Website Development",
     photo: "dashboard-design",
     alt: "A hand on a laptop trackpad below a blue and grey dashboard",
-    body: "Responsive business websites with clear navigation, thoughtful content and accessible enquiry forms.",
-    benefit: "Help visitors find the right service and start a conversation.",
+    body: "A business website should answer a buyer’s first questions and make it easy to enquire.",
+    problem:
+      "Visitors can leave when services, pricing context or next steps are hard to find.",
+    deliverables: [
+      "Responsive design",
+      "Business and service pages",
+      "Enquiry forms",
+      "Technical SEO and analytics setup",
+    ],
+    example:
+      "A consultancy gives buyers a clear route from service information to a project enquiry.",
+    cta: "Discuss Your Website",
   },
   {
     id: "commerce",
     title: "E-commerce Development",
     photo: "boutique-inventory",
     alt: "A shop owner checking a garment against her inventory on a tablet",
-    body: "Storefronts that connect product discovery with checkout, fulfilment and customer updates.",
-    benefit: "Give customers a clearer path from browsing to purchase.",
+    body: "Connect shopping, checkout and fulfilment in one storefront.",
+    problem:
+      "Taking orders through separate chats and spreadsheets makes stock and order updates hard to follow.",
+    deliverables: [
+      "Product catalogue",
+      "Checkout and payment integration",
+      "Order notifications",
+      "Store management handover",
+    ],
+    example:
+      "A gifting shop takes online orders and sends fulfilment updates from one place.",
+    cta: "Plan Your Store",
   },
   {
     id: "agents",
     title: "AI Agents & Intelligent Assistants",
     photo: "product-review",
     alt: "Two people reviewing a software feature together on a laptop",
-    body: "Voice and chat assistants that answer from your knowledge base, capture enquiries and hand exceptions to a person.",
-    benefit:
-      "Keep routine requests moving while your team handles judgement calls.",
+    body: "Help customers get answers and route complex enquiries to your team.",
+    problem: "Staff repeatedly answer the same questions while enquiries wait.",
+    deliverables: [
+      "Knowledge and conversation design",
+      "Chat or voice assistant",
+      "Human handoff rules",
+      "Scenario testing",
+    ],
+    example:
+      "A clinic assistant collects appointment preferences before reception confirms the booking.",
+    cta: "Discuss Your AI Assistant",
   },
   {
     id: "automation",
     title: "Business Process Automation",
     photo: "discovery-workshop",
     alt: "Three people mapping the steps of a workflow on a whiteboard",
-    body: "Connect approvals, notifications and follow-ups across the tools your team already uses.",
-    benefit:
-      "Give each task an owner and reduce manual copying between systems.",
+    body: "Connect the steps people repeat across tools every day.",
+    problem:
+      "Copying records and chasing approvals slows down the next person in the process.",
+    deliverables: [
+      "Workflow map",
+      "Approval and notification flows",
+      "Exception handling",
+      "Operating guide",
+    ],
+    example:
+      "An approved purchase request creates a task for finance and informs the requester.",
+    cta: "Map Your Workflow",
   },
   {
     id: "custom",
     title: "Custom Software Development",
     photo: "software",
     alt: "Source code on a development screen",
-    body: "Operational portals, dashboards and internal applications shaped around your business rules.",
-    benefit: "Bring scattered processes into a tool your team can maintain.",
+    body: "Build an internal tool around your business rules.",
+    problem:
+      "Shared spreadsheets make it difficult to see who changed a record or what happens next.",
+    deliverables: [
+      "Role-based portal",
+      "Business rules and validation",
+      "Reporting views",
+      "Documentation and handover",
+    ],
+    example:
+      "A distributor tracks dispatch requests, approvals and delivery status in one place.",
+    cta: "Discuss Your Software",
   },
   {
     id: "saas",
     title: "SaaS Product Development",
     photo: "delivery-plan",
     alt: "Product wireframes and architecture sketches beside a digital Kanban board",
-    body: "Take a product from its first user journey to a working release, with account access and a foundation for iteration.",
-    benefit: "Test the core product with users before expanding the scope.",
+    body: "Turn a product idea into a release that early users can try.",
+    problem:
+      "Building every proposed feature at once makes the core idea expensive to test.",
+    deliverables: [
+      "MVP scope",
+      "Account management",
+      "Core product workflow",
+      "Deployment and feedback plan",
+    ],
+    example:
+      "A founder pilots a subscription portal with one customer group before expanding.",
+    cta: "Plan Your MVP",
   },
   {
     id: "integrations",
     title: "CRM & API Integrations",
     photo: "dashboard-review",
     alt: "A professional comparing handwritten tasks with an operations dashboard",
-    body: "Connect CRM records with calendars, messaging, payments and third-party platforms through their APIs.",
-    benefit: "Keep customer information consistent across handoffs.",
+    body: "Keep customer and operational records in sync across existing systems.",
+    problem:
+      "Teams lose context when sales, calendars and payments use separate records.",
+    deliverables: [
+      "API and access review",
+      "Field mapping",
+      "Sync and retry handling",
+      "Integration documentation",
+    ],
+    example:
+      "A qualified enquiry creates a CRM record and assigns a follow-up task.",
+    cta: "Discuss Your Integrations",
   },
   {
     id: "healthcare",
     title: "Healthcare Technology Solutions",
     photo: "clinic-check-in",
     alt: "A clinic receptionist showing a patient a tablet at check-in",
-    body: "Map appointment queues, reception workflows and departmental handoffs before designing the software around them.",
-    benefit:
-      "Help clinic staff coordinate administrative work with clearer records.",
+    body: "Coordinate reception, appointments and department handoffs.",
+    problem:
+      "When queues and records sit in different systems, staff have to re-enter details.",
+    deliverables: [
+      "Administrative workflow mapping",
+      "Reception and queue views",
+      "Role-based access",
+      "Handover and staff guidance",
+    ],
+    example:
+      "A clinic gives reception and its billing desk a shared view of appointment status.",
+    cta: "Discuss Your Clinic Workflow",
   },
 ] as const;
 
@@ -119,65 +195,83 @@ export const industries = [
 export const steps = [
   [
     "Discovery & Consultation",
-    "A working brief covering the problem, the people involved and the tools you use today.",
+    "We map the people, tools and bottlenecks in your current workflow.",
+    "A short requirements brief.",
+    "Confirm the problem and the outcome you want.",
   ],
   [
-    "Requirements & Strategy",
-    "A scope with priorities, acceptance criteria, milestones and responsibilities.",
+    "Proposal, Scope & Agreement",
+    "We define deliverables, responsibilities, milestones and commercial terms.",
+    "A written scope, proposal and acceptance criteria.",
+    "Approve the scope and agreement before work begins.",
   ],
   [
-    "UI/UX Design",
-    "User flows and interface designs for your team to review before the build.",
+    "UI/UX Design & Development",
+    "We design the key journeys, build the software and connect agreed integrations.",
+    "Design previews and working increments for review.",
+    "Review designs and confirm milestone decisions.",
   ],
   [
-    "Development & Integration",
-    "Working software in reviewable increments, connected to agreed systems.",
+    "Testing & Client Approval",
+    "We check key journeys, responsive layouts, permissions and failure cases.",
+    "A testable release and a record of outstanding items.",
+    "Test the agreed scenarios and sign off for launch.",
   ],
   [
-    "Testing & Quality Assurance",
-    "Checks for key journeys, permissions, failure paths and responsive layouts.",
-  ],
-  [
-    "Deployment & Handover",
-    "A launch plan, deployment access and documentation for the people running the system.",
-  ],
-  [
-    "Ongoing Support",
-    "An agreed plan for maintenance, fixes and improvements based on actual use.",
+    "Launch, Handover & Support",
+    "We deploy the approved release and walk through day-to-day operation.",
+    "Agreed access, documentation and support options.",
+    "Confirm handover and any ongoing support scope.",
   ],
 ] as const;
 
 export const questions = [
   [
-    "What services does FlowFoundry provide?",
-    "We build websites, e-commerce stores, AI assistants, business automations, custom software, SaaS products, CRM integrations and healthcare technology.",
+    "What services do you provide?",
+    "We build websites, online stores, AI assistants, business automations, custom software and SaaS products. We also connect existing systems and design administrative tools for healthcare teams.",
   ],
   [
     "How much does a project cost?",
-    "We quote after discovery. The proposal sets out the deliverables, integrations, milestones and payment terms so you can review the cost before work begins.",
+    "We prepare a quote after understanding your scope, integrations and priorities. The budget ranges in the enquiry form help start that conversation.",
+  ],
+  [
+    "How long will my project take?",
+    "We propose a schedule once we understand the work, access requirements and review cycles. You can review the milestones before committing.",
   ],
   [
     "Do you work with international clients?",
-    "We work remotely from India. Share your country and time zone so we can confirm project fit, meeting times and delivery arrangements during consultation.",
+    "We welcome enquiries worldwide and work remotely from India. We agree meeting times, currency and delivery arrangements during discovery.",
   ],
   [
-    "How long does development take?",
-    "Timing depends on the scope, integration access and review cycles. We agree a milestone schedule after mapping the requirements.",
+    "Can I review progress during development?",
+    "Yes. At agreed milestones you can review designs or working software, give feedback and confirm the next stage.",
+  ],
+  [
+    "What are your payment terms?",
+    "Your project agreement sets the payment schedule, invoicing currency and due dates. You can review those terms before work begins.",
   ],
   [
     "Who owns the completed software?",
-    "Our published terms provide a business-use licence. We clarify ownership, source access, third-party licences and handover terms in your project agreement before development starts.",
+    "Our published terms provide a business-use licence. We document ownership, licensing and third-party restrictions in your project agreement.",
   ],
   [
-    "Can you integrate with existing business systems?",
-    "Yes. We review the available APIs, permissions and data flows, then agree how the new software will connect with your current tools.",
+    "Will I receive source code?",
+    "We agree source access, repository handover and any third-party restrictions in writing before development begins.",
   ],
   [
-    "How does project communication work?",
-    "You discuss the workflow with the founder, agree deliverables and review progress at the milestones set out for your project.",
+    "Can you work with my existing systems?",
+    "We review your tools, API access and data flows, then agree which connections are practical and how to handle exceptions.",
   ],
   [
-    "Do you provide ongoing maintenance and support?",
-    "Maintenance and improvements can be scoped alongside the build. We agree the coverage, responsibilities and terms for your project.",
+    "Do you provide maintenance after launch?",
+    "Maintenance, fixes and future improvements can be scoped separately. Coverage, responsibilities and response arrangements are agreed for your project.",
+  ],
+  [
+    "Are you open to white-label development partnerships?",
+    "Send your requirements, delivery model and confidentiality expectations. We can review fit and discuss terms before committing.",
+  ],
+  [
+    "How do I get started?",
+    "Tell us what you want to build or improve using the enquiry form, email or WhatsApp. We’ll review the requirements and discuss the next step.",
   ],
 ] as const;

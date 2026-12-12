@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { FOUNDER } from "@/lib/site";
+import Icon, { type IconName } from "./Icon";
+import ConsultationLink from "./ConsultationLink";
+import { FOUNDER, PROFILES } from "@/lib/site";
 import { industries, questions, steps } from "@/lib/studio";
 
 export function Hero() {
@@ -12,31 +14,33 @@ export function Hero() {
             AI · Automation · Software
           </p>
           <h1>
-            <span>Building Intelligent</span> <span>Software for a</span>{" "}
-            <span>
-              Better <em>Digital</em>
-            </span>{" "}
-            <span>
-              <em>Future.</em>
-            </span>
+            Websites, AI Automation &amp; Custom Software That Help{" "}
+            <em>Your Business Grow.</em>
           </h1>
           <p className="hero-lede">
-            FlowFoundry AI Solutions helps businesses transform their operations
-            through intelligent automation, custom software engineering and
-            exceptional digital experiences.
+            FlowFoundry AI Solutions helps growing businesses attract customers,
+            automate repetitive work and streamline operations through
+            professional websites, intelligent AI agents and custom business
+            software.
           </p>
           <div className="hero-actions">
-            <a className="action action-blue" href="#contact">
-              Book a Consultation <span aria-hidden="true">↗</span>
-            </a>
+            <ConsultationLink className="action action-blue" />
             <a className="action action-line" href="#work">
-              Explore Our Work <span aria-hidden="true">↓</span>
+              Explore Our Work <Icon name="down" />
             </a>
           </div>
-          <div className="hero-proof">
-            <span aria-hidden="true">✓</span> MSME / Udyam registered{" "}
-            <b aria-hidden="true">·</b> Founder-led in India
-          </div>
+          <ul className="hero-proof">
+            {[
+              "MSME / Udyam Registered",
+              "Founder-Led Engineering",
+              "Based in India · Available Worldwide",
+            ].map((fact) => (
+              <li key={fact}>
+                <Icon name="check" />
+                {fact}
+              </li>
+            ))}
+          </ul>
         </div>
         <figure className="hero-figure">
           <div className="hero-frame">
@@ -45,6 +49,7 @@ export function Hero() {
               alt="A professional comparing handwritten task notes with an operations dashboard"
               fill
               preload
+              fetchPriority="high"
               sizes="(max-width: 760px) 93vw, 47vw"
             />
             <span className="picture-tick tl" aria-hidden="true" />
@@ -115,19 +120,39 @@ export function About() {
         <div>
           <p className="overline">About FlowFoundry</p>
           <h2>
-            Your Technology Partner for <em>What Comes Next.</em>
+            Your Technology Partner for <em>Smarter Business Operations.</em>
           </h2>
           <p>
-            We’re a founder-led software engineering company based in Greater
-            Vijayawada, India. Our starting point is the work your team already
-            does, the systems it relies on and the handoffs that slow it down.
+            FlowFoundry AI Solutions is a founder-led AI automation and software
+            development company based in Greater Vijayawada, India.
           </p>
           <p>
-            We design custom software around those realities, with a written
-            scope, visible milestones and working software for you to review.
+            We work with businesses to understand their operational challenges,
+            identify opportunities for improvement and develop practical digital
+            solutions tailored to their requirements.
           </p>
+          <p>
+            From professional websites and e-commerce platforms to AI-powered
+            assistants and custom business applications, we focus on building
+            solutions that businesses can use, maintain and grow with.
+          </p>
+          <ul className="benefit-list">
+            {[
+              "Direct access to the founder",
+              "Transparent project scope",
+              "Milestone-based delivery",
+              "Clear communication",
+              "Documentation and handover",
+              "Flexible ongoing support",
+            ].map((item) => (
+              <li key={item}>
+                <Icon name="check" />
+                {item}
+              </li>
+            ))}
+          </ul>
           <a className="text-link" href="#founder">
-            Meet the founder ↘
+            Meet the founder <Icon />
           </a>
         </div>
       </div>
@@ -165,18 +190,36 @@ export function Industries() {
 }
 
 export function Approach() {
-  const items = [
+  const items: [IconName, string, string][] = [
     [
-      "Direct communication",
-      "Discuss priorities with the founder and review business outcomes at clearly defined milestones.",
+      "chat",
+      "Founder-Led Communication",
+      "Work directly with the person responsible for technical delivery.",
     ],
     [
-      "Software you can maintain",
-      "Custom-built components, documented decisions and a scalable architecture give future developers a clear starting point.",
+      "scope",
+      "Transparent Project Scope",
+      "Understand deliverables, responsibilities and commercial terms before development begins.",
     ],
     [
-      "Security and quality",
-      "We review access, permissions and failure paths, then test the agreed deliverables before handover.",
+      "stages",
+      "Milestone-Based Development",
+      "Review progress at agreed stages throughout the project.",
+    ],
+    [
+      "tools",
+      "Business-Focused Solutions",
+      "Build around operational requirements and existing business tools.",
+    ],
+    [
+      "handover",
+      "Documentation & Handover",
+      "Receive the agreed documentation, access and project deliverables.",
+    ],
+    [
+      "support",
+      "Post-Launch Support",
+      "Discuss ongoing maintenance and support based on your requirements.",
     ],
   ];
   return (
@@ -185,7 +228,7 @@ export function Approach() {
         <div>
           <p className="overline">Why FlowFoundry</p>
           <h2>
-            Clarity from the <em>first conversation.</em>
+            Why Businesses Can Choose <em>FlowFoundry.</em>
           </h2>
           <Image
             className="editorial-image"
@@ -197,9 +240,11 @@ export function Approach() {
           />
         </div>
         <div className="principles">
-          {items.map(([title, body]) => (
+          {items.map(([icon, title, body]) => (
             <article key={title}>
-              <h3>{title}</h3>
+              <h3>
+                <Icon name={icon} /> {title}
+              </h3>
               <p>{body}</p>
             </article>
           ))}
@@ -218,9 +263,7 @@ export function Process() {
           <h2>
             From discovery <em>to delivery.</em>
           </h2>
-          <p>
-            Seven stages, each with something tangible for your team to review.
-          </p>
+          <p>Five stages, with a deliverable and a decision at each review.</p>
           <Image
             className="editorial-image"
             src="/images/studio/delivery-plan.webp"
@@ -231,12 +274,18 @@ export function Process() {
           />
         </div>
         <ol className="timeline">
-          {steps.map(([title, body], i) => (
+          {steps.map(([title, body, deliverable, approval], i) => (
             <li key={title}>
               <span>{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <h3>{title}</h3>
                 <p>{body}</p>
+                <p>
+                  <strong>You receive</strong> · {deliverable}
+                </p>
+                <p>
+                  <strong>Your approval</strong> · {approval}
+                </p>
               </div>
             </li>
           ))}
@@ -261,23 +310,30 @@ export function Founder() {
         <div>
           <p className="overline">Meet the founder</p>
           <h2>
-            Sri Harsha <em>M.</em>
+            Work Directly With <em>the Founder.</em>
           </h2>
-          <strong>Founder & CTO, FlowFoundry AI Solutions</strong>
+          <strong>Sri Harsha M · Founder &amp; CTO</strong>
           <p>
-            Sri Harsha founded FlowFoundry after seeing businesses asked to
-            replace their entire software stack to automate a single process. He
-            works directly on delivery, from mapping that first workflow to
-            designing the integrations and building the software.
+            I’m Sri Harsha, Founder and CTO of FlowFoundry AI Solutions. I work
+            directly with businesses to understand their challenges, define
+            practical technology solutions and oversee development from the
+            first conversation through delivery.
           </p>
           <p>
-            That approach shapes how we collaborate. Start with the people doing
-            the work, agree what a better process looks like and build from
-            there.
+            My focus is on building software that solves real business problems,
+            with clear communication and accountability throughout the project.
           </p>
-          <a className="text-link" href="#contact">
-            Book a Consultation ↗
-          </a>
+          <div className="link-row">
+            <ConsultationLink className="text-link" />
+            <a
+              className="text-link"
+              href={PROFILES.founderLinkedIn}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Connect on LinkedIn <Icon />
+            </a>
+          </div>
         </div>
       </div>
     </section>

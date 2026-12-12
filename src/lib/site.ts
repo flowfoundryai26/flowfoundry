@@ -36,8 +36,8 @@ export const SITE = {
  * string is omitted from the rendered UI and from structured data automatically.
  */
 export const PROFILES = {
-  companyLinkedIn: "",
-  founderLinkedIn: "",
+  companyLinkedIn: "https://in.linkedin.com/company/flowfoundryai",
+  founderLinkedIn: "https://in.linkedin.com/in/sriharsha-flowfoundry",
   founderGitHub: "",
 } as const;
 
@@ -45,7 +45,7 @@ export const PROFILES = {
 export const SOCIALS: { label: string; href: string }[] = (
   [
     { label: "LinkedIn", href: PROFILES.companyLinkedIn },
-    { label: "GitHub", href: PROFILES.founderGitHub },
+    { label: "GitHub", href: "https://github.com/flowfoundryai26" },
   ] as { label: string; href: string }[]
 ).filter((s) => s.href.length > 0);
 

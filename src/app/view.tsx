@@ -9,6 +9,7 @@ import {
   FAQ,
 } from "@/components/Editorial";
 import ServiceDirectory from "@/components/ServiceDirectory";
+import Automation from "@/components/Automation";
 import Portfolio from "@/components/Portfolio";
 import Consultation from "@/components/Consultation";
 
@@ -20,6 +21,7 @@ export default function Home() {
       <About />
       <ServiceDirectory />
       <Portfolio />
+      <Automation />
       <Industries />
       <Approach />
       <Process />

@@ -53,6 +53,7 @@ body {
 .studio-brand {
   gap: 10px;
   width: max-content;
+  flex-shrink: 0;
   color: var(--studio-ink);
   font-size: 22px;
   font-weight: 670;
@@ -1138,7 +1139,7 @@ body {
     gap: 5px;
   }
 }
-@media (max-width: 370px) {
+@media (max-width: 450px) {
   .studio-header .studio-brand span {
     display: none;
   }
@@ -1152,5 +1153,327 @@ body {
   .studio *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+.line-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.hero h1 {
+  text-wrap: balance;
+  font-size: clamp(42px, 4.65vw, 72px);
+}
+.hero-proof li,
+.benefit-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-proof .line-icon,
+.benefit-list .line-icon {
+  color: #31614f;
+  width: 15px;
+}
+.hero-proof {
+  gap: 6px 16px;
+}
+.benefit-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+.cta-row,
+.project-links,
+.link-row,
+.social-links,
+.demo-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.social-links {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.social-links svg {
+  width: 13px;
+}
+.service-body h4 {
+  font-weight: 600;
+  margin-top: 16px;
+}
+.deliverables {
+  list-style: disc;
+  padding-left: 1.2rem;
+  color: var(--studio-muted);
+  font-size: 15px;
+  margin: 8px 0 14px;
+}
+.timeline p + p {
+  margin-top: 6px;
+}
+.studio h2 {
+  text-wrap: balance;
+}
+.principles h3 svg {
+  margin-right: 6px;
+  color: #b5cbff;
+}
+.nav-inner .nav-cta,
+.portfolio-filters button,
+.nav-toggle {
+  min-height: 44px;
+}
+.nav-toggle {
+  min-width: 44px;
+  text-align: center;
+}
+.project-links .text-link {
+  margin-top: 8px;
+}
+.project-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(540px, 90vw);
+  max-height: 80dvh;
+  overflow: auto;
+  background: var(--studio-paper);
+  color: var(--studio-ink);
+  border: 1px solid var(--studio-rule);
+  padding: clamp(24px, 4vw, 46px);
+  border-radius: 4px;
+}
+.project-dialog::backdrop {
+  background: rgb(21 32 45 / 0.7);
+}
+.project-dialog h3 {
+  margin: 16px 0;
+}
+.project-dialog small {
+  display: block;
+  margin-top: 16px;
+}
+.dialog-close {
+  float: right;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.simulation-art {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 9px;
+  padding: clamp(18px, 4vw, 46px);
+  min-height: 220px;
+  background: #e8edf2;
+  color: #243f63;
+}
+.simulation-art span,
+.workflow-output small {
+  font: 600 11px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.simulation-art strong {
+  background: var(--studio-paper);
+  padding: 8px 15px;
+  border-left: 2px solid var(--studio-blue);
+}
+.automation-section {
+  background: #f0f2ed;
+  border-block: 1px solid var(--studio-rule);
+}
+.simulation-note {
+  margin: 24px 0;
+}
+.demo-panel {
+  padding: 26px 0;
+  border-top: 1px solid #bbc5c4;
+}
+.demo-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 7%;
+}
+.demo-intro .overline {
+  grid-column: 1/-1;
+  margin: 0 0 10px;
+}
+.demo-intro h3 {
+  max-width: 23ch;
+}
+.demo-actions {
+  grid-column: 2;
+  margin-top: 14px;
+}
+.demo-actions .text-link {
+  margin: 0;
+}
+.workflow {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  background: var(--studio-paper);
+  border: 1px solid var(--studio-rule);
+}
+.workflow ol,
+.workflow-output {
+  padding: clamp(18px, 3vw, 34px);
+}
+.workflow ol {
+  counter-reset: stage;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  background: #e3e8e7;
+}
+.workflow li {
+  counter-increment: stage;
+  color: var(--studio-muted);
+  font-size: 14px;
+}
+.workflow li::before {
+  content: counter(stage, decimal-leading-zero);
+  margin-right: 10px;
+  font-family: var(--font-mono);
+}
+.workflow li[aria-current] {
+  color: var(--studio-blue);
+  font-weight: 700;
+}
+.workflow h4 {
+  font-size: 22px;
+  margin: 6px 0;
+}
+.workflow-output label,
+.workflow-output select,
+.workflow-output button,
+.workflow-output strong {
+  display: block;
+  margin: 16px 0 0;
+}
+.workflow-output select {
+  width: 100%;
+  padding: 10px;
+  background: white;
+  border: 1px solid #8c999a;
+}
+.optional-fields {
+  border-block: 1px solid var(--studio-rule);
+  margin-block: 20px;
+}
+.optional-fields summary {
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.optional-fields .fields-grid {
+  padding: 6px 0 18px;
+}
+.consult-form input,
+.consult-form select {
+  min-height: 44px;
+}
+.consult-form small {
+  font-weight: 400;
+}
+.consult-form [aria-invalid="true"] {
+  border-color: #9d3025;
+}
+.field-error {
+  display: block;
+  color: #923124;
+}
+.consult-form .privacy-note {
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+.privacy-note a {
+  text-decoration: underline;
+}
+.studio :focus-visible,
+.studio-header :focus-visible,
+.studio-footer :focus-visible {
+  outline: 3px solid #296bd4;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (max-width: 800px) {
+  .studio-header nav a {
+    min-height: 44px;
+  }
+  .nav-toggle svg {
+    margin: auto;
+  }
+}
+@media (max-width: 760px) {
+  .hero h1 {
+    font-size: clamp(37px, 8.75vw, 59px);
+  }
+  .contact-intro .editorial-image {
+    display: none;
+  }
+  .demo-intro,
+  .workflow {
+    display: block;
+  }
+  .demo-intro h3 {
+    margin-bottom: 10px;
+  }
+  .studio-section h2 {
+    font-size: clamp(34px, 7.8vw, 52px);
+  }
+}
+/* Reserve the editorial layout while the browser defers offscreen sections. */
+.studio > .studio-section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--desktop-height, 740px);
+}
+#services {
+  --desktop-height: 1030px;
+  --mobile-height: 1330px;
+}
+#work {
+  --desktop-height: 1480px;
+  --mobile-height: 2000px;
+}
+#automation {
+  --mobile-height: 1120px;
+}
+#industries {
+  --desktop-height: 1080px;
+  --mobile-height: 2480px;
+}
+#approach {
+  --desktop-height: 680px;
+  --mobile-height: 1140px;
+}
+#process {
+  --mobile-height: 1600px;
+}
+#founder {
+  --desktop-height: 450px;
+}
+@media (max-width: 760px) {
+  .studio > .studio-section {
+    contain-intrinsic-block-size: auto var(--mobile-height, 970px);
   }
 }

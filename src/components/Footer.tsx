@@ -1,3 +1,5 @@
+import Icon from "./Icon";
+import ConsultationLink from "./ConsultationLink";
 import Link from "next/link";
 import { SITE, SOCIALS, waLink } from "@/lib/site";
 import { navigation, services } from "@/lib/studio";
@@ -15,9 +17,16 @@ export default function Footer() {
               Greater Vijayawada, India.
             </p>
             <strong>Build Once. Automate Repeatedly.</strong>
+            <div className="social-links">
+              {SOCIALS.map((s) => (
+                <a key={s.href} href={s.href} target="_blank" rel="noreferrer">
+                  {s.label} <Icon />
+                </a>
+              ))}
+            </div>
           </div>
           <div>
-            <h2>Explore</h2>
+            <h2>Quick Links</h2>
             {navigation.map(([name, id]) => (
               <a key={id} href={"/#" + id}>
                 {name}
@@ -37,13 +46,10 @@ export default function Footer() {
             <h2>Contact</h2>
             <a href={"mailto:" + SITE.email}>{SITE.email}</a>
             <a href={waLink()} target="_blank" rel="noreferrer">
-              WhatsApp ↗
+              WhatsApp <Icon />
             </a>
-            {SOCIALS.map((s) => (
-              <a key={s.href} href={s.href}>
-                {s.label}
-              </a>
-            ))}
+            <p>Greater Vijayawada, Andhra Pradesh, India</p>
+            <ConsultationLink className="text-link" />
           </div>
         </div>
         <div className="footer-base">
@@ -54,7 +60,9 @@ export default function Footer() {
             <Link href="/privacy">Privacy Policy</Link>
             <Link href="/terms">Terms of Service</Link>
           </div>
-          <Link href="/#home">Back to top ↑</Link>
+          <Link href="/#home">
+            Back to Top <Icon name="up" />
+          </Link>
         </div>
       </div>
     </footer>

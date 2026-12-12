@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
+import EnquiryLink from "./EnquiryLink";
+import { EVENTS, track } from "@/lib/analytics";
 import Image from "next/image";
 import { services } from "@/lib/studio";
 
@@ -46,7 +48,14 @@ export default function ServiceDirectory() {
                   <button
                     aria-expanded={selected === s.id}
                     aria-controls={"details-" + s.id}
-                    onClick={() => select(selected === s.id ? null : s.id)}
+                    onClick={() => {
+                      if (selected !== s.id)
+                        track(EVENTS.serviceSelected, {
+                          service: s.id,
+                          source: "directory",
+                        });
+                      select(selected === s.id ? null : s.id);
+                    }}
                   >
                     <small>{String(i + 1).padStart(2, "0")}</small>
                     {s.title}
@@ -60,12 +69,18 @@ export default function ServiceDirectory() {
                   hidden={selected !== s.id}
                   className="service-body"
                 >
+                  <p>{s.body}</p>
+                  <p>{s.problem}</p>
+                  <h4>Typical deliverables</h4>
+                  <ul className="deliverables">
+                    {s.deliverables.map((d) => (
+                      <li key={d}>{d}</li>
+                    ))}
+                  </ul>
                   <p>
-                    {s.body} {s.benefit}
+                    <strong>Example</strong> · {s.example}
                   </p>
-                  <a className="text-link" href="#contact">
-                    Book a Consultation ↗
-                  </a>
+                  <EnquiryLink service={s.title}>{s.cta}</EnquiryLink>
                 </div>
               </article>
             ))}

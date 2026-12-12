@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import ConsultationLink from "./ConsultationLink";
+import Icon from "./Icon";
 import { usePathname } from "next/navigation";
 import { navigation } from "@/lib/studio";
 import StudioBrand from "./StudioBrand";
@@ -50,7 +51,7 @@ export default function Header() {
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
-          <span aria-hidden="true">{open ? "×" : "☰"}</span>
+          <Icon name={open ? "close" : "menu"} />
         </button>
         <nav
           id="studio-nav"
@@ -70,13 +71,10 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <Link
+        <ConsultationLink
           className="action action-dark nav-cta"
-          href="/#contact"
           onClick={close}
-        >
-          Book a Consultation <span aria-hidden="true">↗</span>
-        </Link>
+        />
       </div>
     </header>
   );

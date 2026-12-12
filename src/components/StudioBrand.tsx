@@ -10,7 +10,7 @@ export default function StudioBrand() {
     >
       <Image src="/logo.png" width={44} height={44} sizes="44px" alt="" />
       <span>
-        FlowFoundry<small>AI SOLUTIONS</small>
+        FlowFoundry <small>AI SOLUTIONS</small>
       </span>
     </Link>
   );

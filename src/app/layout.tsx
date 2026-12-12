@@ -1,3 +1,4 @@
+import ClickTracking from "@/components/ClickTracking";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -132,6 +133,7 @@ export default function RootLayout({
           Skip to content
         </a>
 
+        <ClickTracking />
         <Header />
 
         <main id="main">{children}</main>

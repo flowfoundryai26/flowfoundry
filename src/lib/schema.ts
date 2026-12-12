@@ -62,7 +62,7 @@ export const organizationSchema = () =>
       "Shopify integration",
       "API integration",
     ],
-    areaServed: { "@type": "Country", name: "India" },
+    areaServed: "Worldwide",
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -70,7 +70,7 @@ export const organizationSchema = () =>
         email: SITE.email,
         telephone: SITE.whatsapp,
         availableLanguage: ["English", "Hindi", "Telugu", "Tamil"],
-        areaServed: "IN",
+        areaServed: "Worldwide",
       },
     ],
   });
@@ -153,13 +153,13 @@ export const serviceSchema = ({
 }) =>
   clean({
     "@type": "Service",
-    "@id": `${abs(path)}#service`,
+    "@id": abs(path),
     name,
     description,
     serviceType,
     url: abs(path),
     provider: { "@id": ORG_ID },
-    areaServed: { "@type": "Country", name: "India" },
+    areaServed: "Worldwide",
   });
 
 /**

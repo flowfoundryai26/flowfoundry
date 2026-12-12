@@ -46,7 +46,7 @@ export const CAREERS_CONFIG = {
     schedule: "Flexible, mutually agreed working hours compatible with learning and academic commitments",
     weeklyHoursRecommendation: "15–20 hours/week recommended",
     eligibility: "Students, recent graduates, and early-career developers with relevant foundational skills",
-    selection: "Application Review → Technical Discussion → Final Selection → Onboarding",
+    selection: "Application review, technical discussion, final selection and onboarding",
     completion: "Internship completion certificate upon meeting documented program requirements",
     nature: "Supervised, learning-focused technical internship",
     legalNotice:

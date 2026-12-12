@@ -4,11 +4,13 @@
 
 The homepage is the agency’s single marketing page. Its main navigation links to `#home`, `#about`, `#services`, `#work`, `#process` and `#contact`. Careers, privacy and terms retain their own URLs. Permanent redirects for earlier marketing routes are in `next.config.mjs`.
 
-Service descriptions, industries, process steps and FAQs live in `src/lib/studio.ts`. The portfolio combines the iLoveSurprises storefront, three internal products and five website demonstrations. Optimized local media live under `public/images`.
+Service descriptions, industries, process steps and FAQs live in `src/lib/studio.ts`. The portfolio documents the iLoveSurprises referral and commission software contribution, three in-house products, five concept websites and three interactive automation simulations. Optimized local media live under `public/images`.
 
 The consultation form posts to `/api/consultation` and displays confirmation after SMTP accepts the enquiry. It uses the same SMTP configuration as recruitment email. Visitors can also hand their enquiry to WhatsApp or their email app.
 
-Run `npm run lint`, `npm run build` and `npm run typecheck` to check the site. The sections below document the earlier multi-page release.
+For optional scheduling, set `NEXT_PUBLIC_BOOKING_URL` to the public HTTPS booking page for your Calendly or Cal.com account and rebuild. Without a configured scheduling page, consultation links open the enquiry form. Service-specific links always preselect the service in that form.
+
+Run `npm test` (Node 22.18 or later), `npm run lint`, `npm run build` and `npm run typecheck` to check the site. The sections below document the earlier multi-page release.
 
 > Production-ready corporate website for FlowFoundry AI Solutions — showcasing AI agents, voice automation, workflow automation, custom software, integrations, and connected business systems.
 

@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import Link from "next/link";
 type Props = {
   label: string;
@@ -25,7 +26,7 @@ export function Legal({ label, title, lede, updated, sections }: Props) {
           </section>
         ))}
         <Link className="text-link" href="/#contact">
-          Contact FlowFoundry ↗
+          Contact FlowFoundry <Icon />
         </Link>
       </div>
     </article>

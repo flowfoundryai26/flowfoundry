@@ -1,5 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { EVENTS, track } from "@/lib/analytics";
+import { simulations } from "@/lib/simulations";
+import Icon from "./Icon";
 import Image from "next/image";
 import { PRODUCTS } from "@/lib/content/products";
 import { WEBSITE_DEMOS } from "@/lib/site";
@@ -23,15 +26,20 @@ type Project = {
   image: string;
   alt: string;
   cta: string;
+  detail: string;
+  industry: string;
 };
 const projects: Project[] = [
   {
     name: "iLoveSurprises",
     filters: ["E-commerce"],
     category: "E-commerce",
-    status: "Live storefront",
-    body: "A gifts and surprises storefront where shoppers can explore reveal candles, jewellery and bath gifts by collection. FlowFoundry’s earlier project scope covered referral tracking and affiliate commission software.",
-    stack: "JavaScript",
+    status: "Software Contribution",
+    body: "Our previous work for iLoveSurprises focused on referral tracking and affiliate commission software, supporting the management of referral-based sales and commission calculations.",
+    detail:
+      "The desktop and mobile previews show the public gifts storefront. Our contribution covered the software used to track referrals and calculate affiliate commissions. The implementation stack for that contribution has not been published.",
+    industry: "Gifts & surprises",
+    stack: "",
     href: "https://ilovesurprises.com/",
     image: "ilovesurprises",
     alt: "The live iLoveSurprises storefront on desktop",
@@ -39,15 +47,12 @@ const projects: Project[] = [
   },
   ...PRODUCTS.map((p) => ({
     name: p.name,
-    filters:
-      p.name === "Orivyntra"
-        ? ["Custom Software", "AI & Automation"]
-        : p.name === "Allocira"
-          ? ["SaaS"]
-          : ["Custom Software"],
+    filters: p.name === "Allocira" ? ["SaaS"] : ["Custom Software"],
     category: p.name === "Allocira" ? "SaaS" : "Custom Software",
-    status: "Internal product · " + p.status,
+    status: "In-House Product | " + p.status,
     body: p.description,
+    detail: p.capabilityLabel + ": " + p.capabilities.join(". ") + ".",
+    industry: p.category,
     stack: "Next.js · React",
     href: p.url,
     image: p.name.toLowerCase(),
@@ -58,7 +63,10 @@ const projects: Project[] = [
     name: d.name,
     filters: ["Websites"],
     category: "Websites",
-    status: d.status,
+    status: "Concept Demo",
+    detail:
+      "An industry-specific design demonstration visitors can explore on its own public site.",
+    industry: d.category,
     body: d.description,
     stack: "HTML · CSS",
     href: d.url,
@@ -66,11 +74,28 @@ const projects: Project[] = [
     alt: d.previewAlt,
     cta: "View live demo",
   })),
+  ...simulations.map((s) => ({
+    name: s.title,
+    filters: ["AI & Automation"],
+    category: "AI & Automation",
+    status: "Working Prototype | Interactive Simulation",
+    body: s.description,
+    industry: s.industry,
+    detail: s.steps.join(" · "),
+    stack: "React · TypeScript",
+    href: "#demo-" + s.id,
+    image: "",
+    alt: "",
+    cta: "Try simulation",
+  })),
 ];
 
 export default function Portfolio() {
   const [filter, setFilter] = useState("All Projects");
   const [all, showAll] = useState(false);
+  const [selected, setSelected] = useState<Project | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
   const matches = projects.filter(
     (p) => filter === categories[0] || p.filters.includes(filter),
   );
@@ -81,11 +106,11 @@ export default function Portfolio() {
         <p className="overline">Our work</p>
         <div className="section-intro">
           <h2>
-            Selected <em>work.</em>
+            Selected Work &amp; <em>Product Demonstrations</em>
           </h2>
           <p>
-            Explore working products, storefront experiences and
-            industry-specific design demonstrations.
+            Explore our software contributions, in-house products and design
+            demonstrations across different industries.
           </p>
         </div>
         <div className="portfolio-filters" aria-label="Filter projects">
@@ -110,43 +135,66 @@ export default function Portfolio() {
                 key={p.name}
                 className={"project " + (featured ? "featured" : "")}
               >
-                <a
-                  href={p.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={"project-art tone-" + p.image}
-                  aria-label={"Open " + p.name + " in a new tab"}
-                >
-                  <div
-                    className={
-                      p.name === "Allocira" ? "screen tablet" : "screen"
-                    }
+                {p.image ? (
+                  <a
+                    data-project={p.name}
+                    href={p.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={"project-art tone-" + p.image}
+                    aria-label={"Open " + p.name + " in a new tab"}
                   >
-                    <div className="browser-bar" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </div>
-                    <Image
-                      src={"/images/demos/" + p.image + ".webp"}
-                      alt={p.alt}
-                      width={1280}
-                      height={880}
-                      sizes="(max-width:760px) 85vw, 42vw"
-                    />
-                  </div>
-                  {featured && (
-                    <div className="phone">
+                    <div
+                      className={
+                        p.name === "Allocira" ? "screen tablet" : "screen"
+                      }
+                    >
+                      <div className="browser-bar" aria-hidden="true">
+                        <i />
+                        <i />
+                        <i />
+                      </div>
                       <Image
-                        src="/images/demos/gifts-mobile.webp"
-                        alt="Mobile view of the iLoveSurprises storefront"
-                        width={393}
-                        height={800}
-                        sizes="140px"
+                        src={"/images/demos/" + p.image + ".webp"}
+                        alt={p.alt}
+                        width={1280}
+                        height={880}
+                        sizes="(max-width:760px) 85vw, 42vw"
                       />
                     </div>
-                  )}
-                </a>
+                    {featured && (
+                      <div className="phone">
+                        <Image
+                          src="/images/demos/gifts-mobile.webp"
+                          alt="Mobile view of the iLoveSurprises storefront"
+                          width={393}
+                          height={800}
+                          sizes="140px"
+                        />
+                      </div>
+                    )}
+                  </a>
+                ) : (
+                  <a
+                    className="simulation-art"
+                    href={p.href}
+                    onClick={() =>
+                      track(EVENTS.projectClick, { project: p.name })
+                    }
+                  >
+                    <Icon name="stages" />
+                    <span>Workflow preview</span>
+                    <strong>
+                      {simulations.find((s) => s.title === p.name)?.steps[0]}
+                    </strong>
+                    <Icon name="down" />
+                    <strong>
+                      {simulations
+                        .find((s) => s.title === p.name)
+                        ?.steps.at(-1)}
+                    </strong>
+                  </a>
+                )}
                 <div className="project-copy">
                   <div className="project-meta">
                     <span>{p.category}</span>
@@ -154,23 +202,87 @@ export default function Portfolio() {
                   </div>
                   <h3>{p.name}</h3>
                   <p>{p.body}</p>
-                  <small>{p.stack}</small>
-                  <a
-                    className="text-link"
-                    href={p.href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {p.cta} ↗
-                  </a>
+                  <small>
+                    {p.industry}
+                    {p.stack && " · " + p.stack}
+                  </small>
+                  <div className="project-links">
+                    {p.image && (
+                      <button
+                        className="text-link"
+                        onClick={(e) => {
+                          trigger.current = e.currentTarget;
+                          setSelected(p);
+                          dialog.current?.showModal();
+                          track(EVENTS.projectClick, { project: p.name });
+                        }}
+                      >
+                        View Project Details <Icon />
+                      </button>
+                    )}
+                    <a
+                      className="text-link"
+                      href={p.href}
+                      data-project={p.image ? p.name : undefined}
+                      target={p.image ? "_blank" : undefined}
+                      rel={p.image ? "noreferrer" : undefined}
+                      onClick={() => {
+                        if (!p.image)
+                          track(EVENTS.projectClick, { project: p.name });
+                      }}
+                    >
+                      {p.image && !featured ? "Live Preview" : p.cta} <Icon />
+                    </a>
+                  </div>
                 </div>
               </article>
             );
           })}
         </div>
         <p className="sr-only" role="status">
-          {shown.length} projects shown.
+          {shown.length} {shown.length === 1 ? "project" : "projects"} shown.
         </p>
+        <dialog
+          ref={dialog}
+          aria-labelledby="project-dialog-title"
+          className="project-dialog"
+          onClose={() => trigger.current?.focus()}
+        >
+          {selected && (
+            <>
+              <button
+                className="dialog-close"
+                aria-label="Close project details"
+                onClick={() => dialog.current?.close()}
+              >
+                <Icon name="close" />
+              </button>
+              <p className="overline">
+                {selected.name === "iLoveSurprises"
+                  ? "Client Project Contribution"
+                  : selected.status}
+              </p>
+              <h3 id="project-dialog-title">{selected.name}</h3>
+              <p>{selected.body}</p>
+              <p>{selected.detail}</p>
+              <small>
+                {selected.industry}
+                {selected.stack && " · " + selected.stack}
+              </small>
+              <p>
+                <a
+                  className="text-link"
+                  data-project={selected.name}
+                  target="_blank"
+                  rel="noreferrer"
+                  href={selected.href}
+                >
+                  {selected.cta} <Icon />
+                </a>
+              </p>
+            </>
+          )}
+        </dialog>
         {filter === categories[0] && (
           <button
             className="action action-line show-projects"
