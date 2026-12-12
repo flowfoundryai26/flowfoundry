@@ -41,21 +41,18 @@ export function Hero() {
         <figure className="hero-figure">
           <div className="hero-frame">
             <Image
-              src="/images/studio/glass-circuit.webp"
-              alt="Frosted glass structures linked by blue fiber-optic lines"
+              src="/images/studio/dashboard-review.webp"
+              alt="A professional comparing handwritten task notes with an operations dashboard"
               fill
               preload
               sizes="(max-width: 760px) 93vw, 47vw"
             />
             <span className="picture-tick tl" aria-hidden="true" />
             <span className="picture-tick br" aria-hidden="true" />
-            <div className="fig-tag">
-              <i /> ARCHITECTURE STUDY
-            </div>
           </div>
           <figcaption>
             <span>
-              FIG. 01 <b>/</b> INTELLIGENT SYSTEMS
+              FIG. 01 <b>/</b> WORKFLOW REVIEW
             </span>
             <span aria-hidden="true" className="registration" />
           </figcaption>
@@ -109,8 +106,8 @@ export function About() {
       <div className="studio-wrap about-grid">
         <figure className="about-image photo-reveal">
           <Image
-            src="/images/studio/engineering-collaboration.webp"
-            alt="Two engineers reviewing code and mobile wireframes together at a sunlit desk"
+            src="/images/studio/discovery-workshop.webp"
+            alt="Three people mapping the steps of a workflow on a whiteboard"
             fill
             sizes="(max-width: 760px) 92vw, 40vw"
           />
@@ -152,7 +149,7 @@ export function Industries() {
               <div className="industry-photo photo-reveal">
                 <Image
                   src={"/images/studio/" + photo + ".webp"}
-                  alt={alt ?? ""}
+                  alt={alt}
                   fill
                   sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw"
                 />
@@ -191,11 +188,11 @@ export function Approach() {
             Clarity from the <em>first conversation.</em>
           </h2>
           <Image
-            className="approach-image"
-            src="/images/studio/steel-sphere.webp"
-            alt="Blue light illuminating a brushed steel sphere on a reflective surface"
-            width={1280}
-            height={640}
+            className="editorial-image"
+            src="/images/studio/written-scope.webp"
+            alt="A printed project scope and milestone checklist beside a laptop"
+            width={1200}
+            height={800}
             sizes="(max-width: 760px) 90vw, 40vw"
           />
         </div>
@@ -224,6 +221,14 @@ export function Process() {
           <p>
             Seven stages, each with something tangible for your team to review.
           </p>
+          <Image
+            className="editorial-image"
+            src="/images/studio/delivery-plan.webp"
+            alt="A printed wireframe, architecture sketches and a laptop displaying a Kanban board"
+            width={1280}
+            height={720}
+            sizes="(max-width: 760px) 92vw, 40vw"
+          />
         </div>
         <ol className="timeline">
           {steps.map(([title, body], i) => (

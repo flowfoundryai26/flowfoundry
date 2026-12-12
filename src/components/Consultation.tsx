@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useRef, useState, type FormEvent } from "react";
 import {
   budgets,
@@ -107,6 +108,14 @@ export default function Consultation() {
             <br />
             Andhra Pradesh, India
           </p>
+          <Image
+            className="editorial-image"
+            src="/images/studio/meeting-corner.webp"
+            alt="Two chairs around a small table beside a sunlit window"
+            width={1200}
+            height={800}
+            sizes="(max-width: 760px) 92vw, 40vw"
+          />
         </div>
         <form ref={form} onSubmit={submit} className="consult-form">
           <div className="fields-grid">
