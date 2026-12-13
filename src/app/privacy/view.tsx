@@ -6,6 +6,8 @@ const SECTIONS = [
     title: "Information We Collect",
     content: [
       "Personal identification information (Name, email address, phone number, company name)",
+      "Internship applications include education, location, profile links, résumé, project experience, availability and consent. We use these details for recruitment and share them privately with the recruitment contact and our storage and email providers.",
+      "Founder-Led Program applications include your business challenges, project requirements, estimated budget and timeline so we can review your enquiry.",
       "Usage data (How you interact with our website and services)",
       "Communication data (Messages, inquiries, and feedback you send us)",
       "Technical data (IP address, browser type, device information)",
@@ -73,7 +75,7 @@ export default function PrivacyPage() {
       label="Privacy policy"
       title="How we handle your data"
       lede="What we collect when you contact us or use this site, how we use it, and the rights you have over it."
-      updated="September 2026"
+      updated="December 2026"
       sections={SECTIONS}
     />
   );

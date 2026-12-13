@@ -1,6 +1,7 @@
 import {
   S3Client,
   PutObjectCommand,
+  DeleteObjectCommand,
   GetObjectCommand,
 } from "@aws-sdk/client-s3";
 import { StoredResumeRef } from "./types";
@@ -63,7 +64,7 @@ export async function uploadResumeToR2(
   const r2 = getR2Client();
   if (!r2) {
     console.warn(
-      "[Cloudflare R2] R2 credentials not detected. Falling back to local private storage."
+      "[Cloudflare R2] Private R2 storage is unavailable."
     );
     return null;
   }
@@ -100,9 +101,13 @@ export async function uploadResumeToR2(
   }
 }
 
-/**
- * Retrieves resume bytes from Cloudflare R2 (for email attachments or recruiter review).
- */
+export async function deleteResumeFromR2(storageFilename: string) {
+  const r2 = getR2Client();
+  if (!r2) throw new Error("Private storage is unavailable.");
+  await r2.client.send(new DeleteObjectCommand({ Bucket: r2.bucketName, Key: "resumes/" + storageFilename }));
+}
+
+/** Retrieves resume bytes for authorized recruitment workflows. */
 export async function getResumeFromR2(storageFilename: string): Promise<Buffer | null> {
   const r2 = getR2Client();
   if (!r2) return null;

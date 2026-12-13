@@ -82,8 +82,8 @@ export async function saveApplicationToD1(record: ApplicationRecord): Promise<bo
       resume_original_name, resume_storage_filename, resume_mime_type, resume_size_bytes, resume_stored_path, resume_uploaded_at,
       preferred_start_date, weekly_availability, can_commit_three_months, motivation_statement,
       unpaid_acknowledgement, no_employment_guarantee, privacy_consent,
-      status, created_at, updated_at, ip_hash, user_agent
-    ) VALUES (
+      status, created_at, updated_at, ip_hash, user_agent, country, project_experience
+    ) SELECT
       ?, ?, ?, ?, ?, ?,
       ?, ?, ?, ?,
       ?, ?, ?,
@@ -91,11 +91,10 @@ export async function saveApplicationToD1(record: ApplicationRecord): Promise<bo
       ?, ?, ?, ?, ?, ?,
       ?, ?, ?, ?,
       ?, ?, ?,
-      ?, ?, ?, ?, ?
-    )
-    ON CONFLICT(id) DO UPDATE SET
-      status = excluded.status,
-      updated_at = excluded.updated_at;
+      ?, ?, ?, ?, ?, ?, ?
+    WHERE NOT EXISTS (
+      SELECT 1 FROM careers_applications WHERE email = ? AND track_id = ? AND created_at >= ?
+    ) RETURNING id;
   `;
 
   const params = [
@@ -133,10 +132,14 @@ export async function saveApplicationToD1(record: ApplicationRecord): Promise<bo
     record.updatedAt,
     record.ipHash || null,
     record.userAgent || null,
+    record.country || null,
+    record.projectExperience || null,
+    record.email.toLowerCase(), record.trackId,
+    new Date(Date.parse(record.createdAt) - 30 * 86400000).toISOString(),
   ];
 
-  await executeD1Query(sql, params);
-  return true;
+  const rows = await executeD1Query<{ id: string }>(sql, params);
+  return rows.length === 1;
 }
 
 interface RawD1ApplicationRow {
@@ -146,6 +149,8 @@ interface RawD1ApplicationRow {
   phone: string;
   city: string;
   state: string;
+  country?: string;
+  project_experience?: string;
   college: string;
   degree: string;
   current_year: string;
@@ -184,6 +189,8 @@ function mapRowToRecord(row: RawD1ApplicationRow): ApplicationRecord {
     phone: row.phone,
     city: row.city,
     state: row.state,
+    country: row.country,
+    projectExperience: row.project_experience,
     college: row.college,
     degree: row.degree,
     currentYear: row.current_year,

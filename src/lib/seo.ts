@@ -25,6 +25,7 @@ type PageMetaArgs = {
   absoluteTitle?: boolean;
   /** Page-specific social image. Defaults to the site OG image. */
   image?: string;
+  imageSize?: { width: number; height: number };
   /** Set for utility pages that must stay out of the index. */
   noindex?: boolean;
   /** "article" for insights posts, otherwise "website". */
@@ -40,6 +41,7 @@ export function pageMeta({
   path,
   absoluteTitle = false,
   image = OG_IMAGE,
+  imageSize = { width: 1200, height: 630 },
   noindex = false,
   type = "website",
   publishedTime,
@@ -59,7 +61,7 @@ export function pageMeta({
       description,
       url,
       locale: "en_IN",
-      images: [{ url: image, width: 1200, height: 630, alt: title }],
+      images: [{ url: image, ...imageSize, alt: title }],
       ...(type === "article"
         ? { publishedTime, modifiedTime, authors }
         : {}),

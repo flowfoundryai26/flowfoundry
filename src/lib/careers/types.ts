@@ -23,6 +23,8 @@ export interface ApplicationRecord {
   phone: string;
   city: string;
   state: string;
+  country?: string;
+  projectExperience?: string;
 
   // Education
   college: string;

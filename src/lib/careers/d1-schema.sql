@@ -9,6 +9,8 @@ CREATE TABLE IF NOT EXISTS careers_applications (
   phone TEXT NOT NULL,
   city TEXT NOT NULL,
   state TEXT NOT NULL,
+  country TEXT,
+  project_experience TEXT,
   college TEXT NOT NULL,
   degree TEXT NOT NULL,
   current_year TEXT NOT NULL,

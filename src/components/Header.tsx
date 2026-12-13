@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import ConsultationLink from "./ConsultationLink";
 import Icon from "./Icon";
 import { usePathname } from "next/navigation";
@@ -70,6 +71,8 @@ export default function Header() {
               {label}
             </a>
           ))}
+          <Link href="/founder-led-program" onClick={close} aria-current={pathname === "/founder-led-program" ? "page" : undefined}>Founder-Led Program</Link>
+          <Link href="/careers" onClick={close} aria-current={pathname === "/careers" ? "page" : undefined}>Careers</Link>
         </nav>
         <ConsultationLink
           className="action action-dark nav-cta"

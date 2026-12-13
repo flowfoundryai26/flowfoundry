@@ -3,18 +3,28 @@ import { SITE } from "@/lib/site";
 import { checkRateLimit, hashIp } from "@/lib/careers/rate-limit";
 import { validateEnquiry, formatEnquiry } from "@/lib/enquiry";
 
+import {
+  validateFounderApplication,
+  founderSource,
+} from "@/lib/founder-application";
+import { limitedBody } from "@/lib/request-body";
+
 export async function POST(request: Request) {
   if (!request.headers.get("content-type")?.includes("application/json"))
     return new Response(null, { status: 415 });
   if (Number(request.headers.get("content-length")) > 32768)
     return new Response(null, { status: 413 });
-  const input = await request.json().catch(() => null);
+  const bytes = await limitedBody(request, 32768);
+  if (!bytes) return new Response(null, { status: 413 });
+  const input = await new Response(bytes).json().catch(() => null);
   if (input?.website)
     return Response.json(
       { error: "Unable to accept this enquiry." },
       { status: 400 },
     );
-  const { values: enquiry, errors } = validateEnquiry(input);
+  const founder =
+    input?.source === founderSource ? validateFounderApplication(input) : null;
+  const { values: enquiry, errors } = founder ?? validateEnquiry(input);
   if (Object.keys(errors).length)
     return Response.json(
       { error: "Please review the highlighted fields.", errors },
@@ -27,8 +37,9 @@ export async function POST(request: Request) {
   if (!mail)
     return Response.json(
       {
-        error:
-          "Email delivery is unavailable. Continue with WhatsApp or your email app below.",
+        error: founder
+          ? "Program applications cannot be delivered right now. Please email info@flowfoundryai.in."
+          : "Email delivery is unavailable. Continue with WhatsApp or your email app below.",
       },
       { status: 503 },
     );
@@ -43,16 +54,19 @@ export async function POST(request: Request) {
       from: process.env.SMTP_USER,
       to: SITE.email,
       replyTo: enquiry.email,
-      subject: "Website consultation enquiry",
-      text: formatEnquiry(enquiry),
+      subject: founder
+        ? founderSource + " application"
+        : "Website consultation enquiry",
+      text: founder?.text ?? formatEnquiry(enquiry),
     });
     if (!sent.accepted.length) throw new Error("Mail not accepted");
     return Response.json({ accepted: true });
   } catch {
     return Response.json(
       {
-        error:
-          "We could not confirm email delivery. Your details are still here. Use WhatsApp or email below.",
+        error: founder
+          ? "Delivery could not be confirmed. Please retry or email info@flowfoundryai.in."
+          : "We could not confirm email delivery. Your details are still here. Use WhatsApp or email below.",
       },
       { status: 502 },
     );
