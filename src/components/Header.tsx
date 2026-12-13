@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import ConsultationLink from "./ConsultationLink";
 import Icon from "./Icon";
@@ -60,19 +60,24 @@ export default function Header() {
           className={open ? "is-open" : ""}
         >
           {navigation.map(([label, id]) => (
-            <a
-              key={id}
-              href={"/#" + id}
-              aria-current={
-                pathname === "/" && active === id ? "location" : undefined
-              }
-              onClick={close}
-            >
-              {label}
-            </a>
+            <Fragment key={id}>
+              {id === "contact" && (
+                <>
+                  <Link href="/alliance" onClick={close} aria-current={pathname === "/alliance" ? "page" : undefined}>Alliance</Link>
+                  <Link href="/careers" onClick={close} aria-current={pathname === "/careers" ? "page" : undefined}>Careers</Link>
+                </>
+              )}
+              <a
+                href={"/#" + id}
+                aria-current={
+                  pathname === "/" && active === id ? "location" : undefined
+                }
+                onClick={close}
+              >
+                {label}
+              </a>
+            </Fragment>
           ))}
-          <Link href="/alliance" onClick={close} aria-current={pathname === "/alliance" ? "page" : undefined}>Alliance</Link>
-          <Link href="/careers" onClick={close} aria-current={pathname === "/careers" ? "page" : undefined}>Careers</Link>
         </nav>
         <ConsultationLink
           className="action action-dark nav-cta"
