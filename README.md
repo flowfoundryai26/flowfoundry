@@ -1,12 +1,10 @@
 # FlowFoundry AI Solutions
 
-## Program applications
+## Contact channels
 
-The Alliance form at `/alliance#apply` uses the existing SMTP settings and identifies its messages as `Alliance`. Delivery errors leave the form populated.
+The homepage, Alliance and Careers use email and WhatsApp links. Both destinations use the published contact details in `src/lib/site.ts`. The visitor reviews and sends the message in their chosen app.
 
 The three-month unpaid internship tracks at `/careers#internships` are closed by default. After reviewing program terms, supervision capacity and compliance, set `CAREERS_PROGRAM_REVIEWED=true` and list only confirmed tracks in `CAREERS_OPEN_TRACKS` (comma-separated). The track IDs are `full-stack`, `ai-automation`, `software-testing`, `ui-ux`, `product-management` and `data-engineering`.
-
-Intake requires the existing Cloudflare D1 credentials and private R2 storage credentials. Keep public bucket access disabled. The R2 service credential needs object write and delete access for failed or duplicate submissions. For an existing database, apply `src/lib/careers/migrate-program-fields.sql` once before opening intake. For a new database, use `src/lib/careers/d1-schema.sql`. The API confirms submissions after the résumé and record are saved. Existing recruitment SMTP notifications remain optional.
 
 ## Current website
 
@@ -14,9 +12,7 @@ The homepage presents the agency’s services, projects and demonstrations. Its 
 
 Service descriptions, industries, process steps and FAQs live in `src/lib/studio.ts`. The portfolio documents the iLoveSurprises referral and commission software contribution, three in-house products, five concept websites and three interactive automation simulations. Optimized local media live under `public/images`.
 
-The consultation form posts to `/api/consultation` and displays confirmation after SMTP accepts the enquiry. It uses the same SMTP configuration as recruitment email. Visitors can also hand their enquiry to WhatsApp or their email app.
-
-For optional scheduling, set `NEXT_PUBLIC_BOOKING_URL` to the public HTTPS booking page for your Calendly or Cal.com account and rebuild. Without a configured scheduling page, consultation links open the enquiry form. Service-specific links always preselect the service in that form.
+For optional scheduling, set `NEXT_PUBLIC_BOOKING_URL` to the public HTTPS booking page for your Calendly or Cal.com account and rebuild. Without a configured scheduling page, consultation links lead to the contact buttons. Selecting a service includes its name in the email and WhatsApp drafts.
 
 Run `npm test` (Node 22.18 or later), `npm run lint`, `npm run build` and `npm run typecheck` to check the site. The sections below document the earlier multi-page release.
 
@@ -140,17 +136,7 @@ The website design showcase at `/portfolio#website-demos` contains five working 
 
 ### 5. Responsive Contact Experience
 
-The `/contact` route provides:
-
-- business contact information
-- head-office location
-- phone and email actions
-- structured client inquiry form
-- WhatsApp inquiry routing
-- Google Maps location embed
-- responsive mobile and desktop layouts
-
-The current inquiry flow composes the submitted form data into a WhatsApp message and opens the conversation in a new browser tab.
+The `/contact` route links to the homepage contact section. Visitors can start a project enquiry by email or WhatsApp.
 
 ### 6. Centralized Site Configuration
 
@@ -738,28 +724,9 @@ client credentials
 customer data
 ```
 
-### Contact Forms
+### Contact links
 
-If the current WhatsApp inquiry flow is replaced or supplemented by a server-side API:
-
-```text
-Browser
-   ↓
-Next.js Form
-   ↓
-Server Route
-   ↓
-Email / CRM / Automation
-```
-
-The server route should include:
-
-- server-side validation
-- spam protection
-- rate limiting where appropriate
-- safe error handling
-- secret environment variables
-- input sanitization
+The site opens an email draft or WhatsApp chat. These links require no SMTP credentials or website submission endpoint.
 
 ---
 

@@ -19,11 +19,11 @@ import {
   Questions,
   FinalCall,
 } from "@/components/ProgramEditorial";
-import FounderForm from "./FounderForm";
+import ContactButtons from "@/components/ContactButtons";
 
 const path = "/alliance";
 const description =
-  "Work directly with FlowFoundry’s founder to scope software, AI and automation projects. Explore the process, review solutions and submit your business requirements.";
+  "Work directly with FlowFoundry’s founder to scope software, AI and automation projects. Explore the process, review solutions and discuss your business requirements.";
 export const metadata = pageMeta({
   title: "Alliance",
   description,
@@ -111,8 +111,8 @@ const benefits: [IconName, string, string][] = [
 ];
 const steps = [
   [
-    "Submit Your Requirements",
-    "Describe the workflow, who uses it and what you want to change.",
+    "Share Your Requirements",
+    "Email or WhatsApp us about the workflow, who uses it and what you want to change.",
   ],
   [
     "Founder Consultation",
@@ -339,7 +339,7 @@ export default function AlliancePage() {
               We’ll use these details to review your project.
             </p>
           </div>
-          <FounderForm />
+          <ContactButtons subject="Alliance enquiry" message="Hi FlowFoundry, I’d like to discuss a project through Alliance." />
         </div>
       </section>
       <Questions items={faqs} />

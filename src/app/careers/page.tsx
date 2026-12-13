@@ -64,7 +64,7 @@ export default async function CareersPage({
   const { track } = await searchParams;
   const intake = careerIntake();
   const initialTrack =
-    intake.openIds.find((id) => id === track) ?? intake.openIds[0] ?? "";
+    intake.openIds.find((id) => id === track) ?? "";
   return (
     <div className="studio program-page">
       <JsonLd
@@ -149,7 +149,6 @@ export default async function CareersPage({
       <CareersView
         initialTrack={initialTrack}
         openIds={intake.openIds}
-        message={intake.message}
       >
         <section className="program-section program-tint">
           <div className="studio-wrap program-feature">
@@ -233,7 +232,7 @@ export default async function CareersPage({
       <Questions items={careerFaqs} />
       <FinalCall
         text="Build your foundational skills, explore emerging technologies and take the next step in your professional journey."
-        button="Apply for an Internship"
+        button={intake.openIds.length ? "Contact us about an internship" : "Ask about internships"}
       >
         Start Your Journey <em>in Technology.</em>
       </FinalCall>

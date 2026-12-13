@@ -6,8 +6,8 @@ const SECTIONS = [
     title: "Information We Collect",
     content: [
       "Personal identification information (Name, email address, phone number, company name)",
-      "Internship applications include education, location, profile links, résumé, project experience, availability and consent. We use these details for recruitment and share them privately with the recruitment contact and our storage and email providers.",
-      "Alliance applications include your business challenges, project requirements, estimated budget and timeline so we can review your enquiry.",
+      "When you contact us by email or WhatsApp, we receive the contact details and information you choose to send through that service. Internship enquiries are used to answer recruitment questions and discuss open opportunities.",
+      "For Alliance and project enquiries, we use the business requirements you share to discuss scope and next steps.",
       "Usage data (How you interact with our website and services)",
       "Communication data (Messages, inquiries, and feedback you send us)",
       "Technical data (IP address, browser type, device information)",

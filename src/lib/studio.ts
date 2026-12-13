@@ -232,7 +232,7 @@ export const questions = [
   ],
   [
     "How much does a project cost?",
-    "We prepare a quote after understanding your scope, integrations and priorities. The budget ranges in the enquiry form help start that conversation.",
+    "We prepare a quote after understanding your scope, integrations and priorities. Share your budget and timeline by email or WhatsApp to start that conversation.",
   ],
   [
     "How long will my project take?",
@@ -272,6 +272,6 @@ export const questions = [
   ],
   [
     "How do I get started?",
-    "Tell us what you want to build or improve using the enquiry form, email or WhatsApp. We’ll review the requirements and discuss the next step.",
+    "Tell us what you want to build or improve by email or WhatsApp. We’ll review the requirements and discuss the next step.",
   ],
 ] as const;

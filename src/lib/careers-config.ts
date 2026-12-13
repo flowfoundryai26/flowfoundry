@@ -160,7 +160,7 @@ export const careerFaqs = [
 export const recruitmentSteps = [
   [
     "Application Submission",
-    "Choose an open track and submit your profile, availability and résumé.",
+    "For an open track, email or WhatsApp us with the track name and your availability. We’ll explain how to share your profile.",
   ],
   [
     "Profile Screening",
