@@ -32,7 +32,7 @@ export default function Footer() {
                 {name}
               </a>
             ))}
-            <Link href="/founder-led-program">Founder-Led Program</Link>
+            <Link href="/alliance">Alliance</Link>
             <Link href="/careers">Careers</Link>
           </div>
           <div>

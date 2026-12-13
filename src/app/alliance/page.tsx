@@ -21,17 +21,17 @@ import {
 } from "@/components/ProgramEditorial";
 import FounderForm from "./FounderForm";
 
-const path = "/founder-led-program";
+const path = "/alliance";
 const description =
   "Work directly with FlowFoundry’s founder to scope software, AI and automation projects. Explore the process, review solutions and submit your business requirements.";
 export const metadata = pageMeta({
-  title: "Founder-Led Program",
+  title: "Alliance",
   description,
   path,
   imageSize: { width: 1440, height: 960 },
   image: "/images/founder-program/founder-program-hero.webp",
 });
-const breadcrumb = [{ name: "Founder-Led Program", path }];
+const breadcrumb = [{ name: "Alliance", path }];
 const audiences = [
   ["Startup founders", industries[4]],
   ["Small and medium businesses", industries[5]],
@@ -133,7 +133,7 @@ const steps = [
 ] as const;
 const faqs = [
   {
-    q: "What is the Founder-Led Program?",
+    q: "What is Alliance?",
     a: "A project partnership with direct founder involvement, from understanding the business problem to defining scope and reviewing delivery.",
   },
   {
@@ -162,14 +162,14 @@ const faqs = [
   },
 ];
 
-export default function FounderProgram() {
+export default function AlliancePage() {
   return (
     <div className="studio program-page">
       <JsonLd
         data={graph(
           webPageSchema({
             path,
-            name: "Founder-Led Program",
+            name: "Alliance",
             description,
             breadcrumb,
           }),
@@ -178,7 +178,7 @@ export default function FounderProgram() {
         )}
       />
       <ProgramHero
-        eyebrow="The Founder-Led Program"
+        eyebrow="Alliance"
         title={
           <>
             Your Vision.
@@ -189,7 +189,7 @@ export default function FounderProgram() {
           </>
         }
         description="Work directly with FlowFoundry’s founder and technical leadership to transform your business requirements into thoughtfully designed software, intelligent automation and scalable digital solutions."
-        primary={["Apply for the Program", "#apply"]}
+        primary={["Apply for Alliance", "#apply"]}
         secondary={["Discover the Benefits", "#benefits"]}
         image="founder-program/founder-program-hero"
         alt="Hands aligning translucent blue plans across a sunlit meeting table"
@@ -331,7 +331,7 @@ export default function FounderProgram() {
       <section id="apply" className="program-section program-tint">
         <div className="studio-wrap program-split">
           <div>
-            <Heading label="Program application">
+            <Heading label="Alliance application">
               Tell us what you <em>have in mind.</em>
             </Heading>
             <p>
@@ -343,7 +343,7 @@ export default function FounderProgram() {
         </div>
       </section>
       <Questions items={faqs} />
-      <FinalCall button="Apply for the Founder-Led Program">
+      <FinalCall button="Apply for Alliance">
         Let&apos;s Turn Your Business Vision Into a <em>Working Solution.</em>
       </FinalCall>
     </div>

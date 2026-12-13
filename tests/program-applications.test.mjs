@@ -27,10 +27,11 @@ const founder = {
   privacyConsent: "yes",
 };
 
-test("founder applications preserve their source and require the additional project fields", () => {
+test("Alliance applications identify their source and require the additional project fields", () => {
   const result = validateFounderApplication(founder);
   assert.deepEqual(result.errors, {});
-  assert.ok(result.text.includes(founderSource));
+  assert.equal(founderSource, "Alliance");
+  assert.ok(result.text.includes("Source: Alliance"));
   for (const key of [
     "company",
     "phone",

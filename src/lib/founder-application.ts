@@ -1,6 +1,6 @@
 import { validateEnquiry, formatEnquiry } from "./enquiry.ts";
 
-export const founderSource = "Founder-Led Program";
+export const founderSource = "Alliance";
 export function validateFounderApplication(raw: Record<string, unknown>) {
   const { values, errors: baseErrors } = validateEnquiry(raw);
   const errors: Record<string, string> = { ...baseErrors };

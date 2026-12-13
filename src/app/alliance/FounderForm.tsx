@@ -62,7 +62,7 @@ export default function FounderForm() {
       setCurrency("INR");
       setFailed(false);
       setMessage(
-        "We received your Founder-Led Program application. We’ll use your business email to follow up.",
+        "We received your Alliance application. We’ll use your business email to follow up.",
       );
     } catch (error) {
       setFailed(true);
@@ -146,7 +146,7 @@ export default function FounderForm() {
         </span>
       </label>
       <button className="action action-blue" disabled={pending}>
-        {pending ? "Sending application…" : "Submit program application"}
+        {pending ? "Sending application…" : "Submit Alliance application"}
       </button>
       <p role="status" className={failed ? "field-error" : ""}>
         {message}

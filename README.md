@@ -2,7 +2,7 @@
 
 ## Program applications
 
-The founder form at `/founder-led-program#apply` uses the existing SMTP settings and identifies its messages as `Founder-Led Program`. Delivery errors leave the form populated.
+The Alliance form at `/alliance#apply` uses the existing SMTP settings and identifies its messages as `Alliance`. Delivery errors leave the form populated.
 
 The three-month unpaid internship tracks at `/careers#internships` are closed by default. After reviewing program terms, supervision capacity and compliance, set `CAREERS_PROGRAM_REVIEWED=true` and list only confirmed tracks in `CAREERS_OPEN_TRACKS` (comma-separated). The track IDs are `full-stack`, `ai-automation`, `software-testing`, `ui-ux`, `product-management` and `data-engineering`.
 
@@ -10,7 +10,7 @@ Intake requires the existing Cloudflare D1 credentials and private R2 storage cr
 
 ## Current website
 
-The homepage presents the agency’s services, projects and demonstrations. Its main navigation links to `#home`, `#about`, `#services`, `#work`, `#process` and `#contact`. The Founder-Led Program, careers, privacy and terms have standalone URLs. Permanent redirects for earlier marketing routes are in `next.config.mjs`.
+The homepage presents the agency’s services, projects and demonstrations. Its main navigation links to `#home`, `#about`, `#services`, `#work`, `#process` and `#contact`. Alliance, careers, privacy and terms have standalone URLs. Permanent redirects for earlier marketing routes are in `next.config.mjs`.
 
 Service descriptions, industries, process steps and FAQs live in `src/lib/studio.ts`. The portfolio documents the iLoveSurprises referral and commission software contribution, three in-house products, five concept websites and three interactive automation simulations. Optimized local media live under `public/images`.
 

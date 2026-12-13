@@ -22,8 +22,8 @@ export function FounderPromotion() {
             <li>Personalized technical strategy.</li>
             <li>Transparent project delivery.</li>
           </ul>
-          <Action href="/founder-led-program">
-            Explore Founder-Led Program
+          <Action href="/alliance">
+            Explore Alliance
           </Action>
         </div>
       </div>

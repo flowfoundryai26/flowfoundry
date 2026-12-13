@@ -22,11 +22,15 @@ const nextConfig = {
       ["/contact", "contact"],
       ["/thank-you", "contact"],
     ];
-    return routes.map(([source, anchor]) => ({
+    const homeRedirects = routes.map(([source, anchor]) => ({
       source,
       destination: "/#" + anchor,
       permanent: true,
     }));
+    return [
+      { source: "/founder-led-program", destination: "/alliance", permanent: true },
+      ...homeRedirects,
+    ];
   },
 };
 export default nextConfig;

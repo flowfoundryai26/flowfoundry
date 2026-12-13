@@ -71,7 +71,7 @@ export default function Header() {
               {label}
             </a>
           ))}
-          <Link href="/founder-led-program" onClick={close} aria-current={pathname === "/founder-led-program" ? "page" : undefined}>Founder-Led Program</Link>
+          <Link href="/alliance" onClick={close} aria-current={pathname === "/alliance" ? "page" : undefined}>Alliance</Link>
           <Link href="/careers" onClick={close} aria-current={pathname === "/careers" ? "page" : undefined}>Careers</Link>
         </nav>
         <ConsultationLink

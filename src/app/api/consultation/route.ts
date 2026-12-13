@@ -23,7 +23,9 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   const founder =
-    input?.source === founderSource ? validateFounderApplication(input) : null;
+    input?.source === founderSource || input?.source === "Founder-Led Program"
+      ? validateFounderApplication(input)
+      : null;
   const { values: enquiry, errors } = founder ?? validateEnquiry(input);
   if (Object.keys(errors).length)
     return Response.json(
@@ -38,7 +40,7 @@ export async function POST(request: Request) {
     return Response.json(
       {
         error: founder
-          ? "Program applications cannot be delivered right now. Please email info@flowfoundryai.in."
+          ? "Alliance applications cannot be delivered right now. Please email info@flowfoundryai.in."
           : "Email delivery is unavailable. Continue with WhatsApp or your email app below.",
       },
       { status: 503 },
